@@ -126,7 +126,9 @@ th { font-weight: normal; color: var(--muted); font-size: 14px; }
 .chip:hover { background: var(--soft); }
 .slot .chip { border-color: var(--fg); }
 .chip:disabled { cursor: default; background: var(--bg); }
-.check { justify-self: start; border: 1px solid var(--line); background: var(--soft); border-radius: 4px; padding: 6px 16px; cursor: pointer; }
+.check { justify-self: start; border: 0; background: var(--ok); color: #fff; font-weight: bold; border-radius: 4px; padding: 8px 20px; cursor: pointer; }
+.check:hover { background: #137333; }
+.check .tr { color: #fff; font-weight: normal; }
 .check[hidden] { display: none; }
 
 textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 10px; resize: vertical; background: var(--bg); color: var(--fg); }
@@ -584,7 +586,7 @@ function build(rootId, items, onDone) {
       <div><span class="de">${it.pre}</span><span class="tr"> · ${it.ru}</span></div>
       <div class="slot"></div>
       <div class="chips">${mix(it.a, i + 1).map(w => `<button type="button" class="chip">${w}</button>`).join('')}</div>
-      <button type="button" class="check">Prüfen</button>
+      <button type="button" class="check">✓ Prüfen<span class="tr"> · проверить</span></button>
       <div class="fb"></div>
     </div>`).join('');
   root.addEventListener('click', e => {
