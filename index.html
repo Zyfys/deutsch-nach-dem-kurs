@@ -97,7 +97,22 @@ th { font-weight: normal; color: var(--muted); font-size: 14px; }
 .mist .good { color: var(--ok); }
 
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
-.words .part { grid-column: 1 / -1; }
+/* разделы урока — раскрывающиеся строки, как вопросы в FAQ */
+.secs { display: grid; }
+details.sec { border-top: 1px solid var(--line); }
+details.sec:last-child { border-bottom: 1px solid var(--line); }
+details.sec[open] { padding-bottom: 20px; }
+details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 0 6px 4px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+details.sec > summary { padding: 16px 0; }
+details.sec > summary h2 { margin: 0; }
+details.sec > summary:hover h2 { text-decoration: underline; }
+.cnt { color: var(--muted); font-size: 14px; white-space: nowrap; }
+details.sub { border-top: 1px solid var(--line); }
+details.sub > summary { padding: 12px 0; font-weight: bold; }
+details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
 .say-in { display: inline-grid; width: 26px; height: 26px; margin-left: 8px; vertical-align: -5px; color: var(--trc); }
 .note { text-align: left; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -216,8 +231,9 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
 
     <div class="video" style="padding:0"><iframe src="https://www.youtube-nocookie.com/embed/s0GBb2hjT7M" title="weil: Video zur Lektion" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
-    <section>
-      <h2>Erklärung</h2>
+    <div class="secs">
+    <details class="sec" open>
+      <summary><h2>Erklärung<span class="tr"> · объяснение</span></h2><span class="cnt"></span></summary>
       <p>Mit <span class="de">weil</span> nennt man einen Grund. Der Satz mit weil antwortet auf die Frage <span class="de">Warum?</span></p>
       <p class="tr">weil значит «потому что». Предложение с weil называет причину и отвечает на вопрос Warum? (почему?).</p>
       <div class="rule"><span class="de">weil</span> → Verb ans Ende: Ich komme heute nicht, weil ich krank <span class="de">bin</span>.</div>
@@ -238,10 +254,10 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       <p style="margin-top:14px">Auf die Frage <span class="de">Warum?</span> antworten wir mit einem ganzen Satz:</p>
       <p class="tr">На вопрос Warum? отвечаем целым предложением:</p>
       <div class="ex" data-say="Ich komme später, weil mein Zug Verspätung hat."><span>– Warum kommen Sie später?</span><span class="de">– Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">– Почему вы придёте позже? – Я приду позже, потому что мой поезд опаздывает.</span><div class="note">Auf Warum? antworten wir mit einem ganzen Satz. Im Gespräch hört man auch nur „Weil …“, aber wir üben den ganzen Satz.<span class="tr">На Warum? отвечаем целым предложением. В разговоре можно услышать и короткое «Weil …», но мы тренируем полное предложение.</span></div></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Beispiele aus dem Alltag</h2>
+    <details class="sec">
+      <summary><h2>Beispiele aus dem Alltag<span class="tr"> · примеры из жизни</span></h2><span class="cnt"></span></summary>
       <div class="ex" data-say="Ich nehme eine Tablette, weil ich Kopfschmerzen habe."><span class="de">Ich nehme eine Tablette, weil ich Kopfschmerzen habe.</span><span class="tr">Я принимаю таблетку, потому что у меня болит голова.</span><div class="note">Nach weil steht <b>habe</b> am Ende. Kopfschmerzen gibt es nur im Plural: die Kopfschmerzen.<span class="tr">После weil глагол habe в конце. Kopfschmerzen — только во множественном числе: «Ich habe Kopfschmerzen» = у меня болит голова.</span></div></div>
       <div class="ex" data-say="Ich komme später, weil mein Zug Verspätung hat."><span class="de">Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">Я приду позже, потому что мой поезд опаздывает.</span><div class="note">mein Zug = er, also <b>hat</b>, und das Verb steht am Ende. Verspätung haben sagt man für Zug, Bus und Flugzeug.<span class="tr">mein Zug = er, поэтому hat, и глагол в конце. Verspätung haben — «опаздывать», так говорят о поезде, автобусе, самолёте.</span></div></div>
       <div class="ex" data-say="Ich gehe zum Jobcenter, weil ich einen Termin habe."><span class="de">Ich gehe zum Jobcenter, weil ich einen Termin habe.</span><span class="tr">Я иду в Jobcenter, потому что у меня назначен приём.</span><div class="note">zum = zu dem. haben + Akkusativ: der Termin → <b>einen</b> Termin. <b>habe</b> steht am Ende.<span class="tr">zum = zu dem. haben → Akkusativ: der Termin → einen Termin. habe в конце.</span></div></div>
@@ -250,10 +266,10 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       <div class="ex" data-say="Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist."><span class="de">Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist.</span><span class="tr">Я учу немецкий каждый день, потому что скоро экзамен.</span><div class="note">jeden Tag ist Akkusativ: der Tag → jeden Tag. bald = in kurzer Zeit. <b>ist</b> am Ende.<span class="tr">jeden Tag — каждый день, винительный падеж: der Tag → jeden Tag. bald — скоро. ist в конце.</span></div></div>
       <div class="ex" data-say="Ich kaufe heute viel ein, weil morgen Sonntag ist."><span class="de">Ich kaufe heute viel ein, weil morgen Sonntag ist.</span><span class="tr">Сегодня я покупаю много, потому что завтра воскресенье.</span><div class="note">einkaufen ist trennbar: ich kaufe … ein. Am Sonntag sind die Geschäfte in Deutschland meistens geschlossen. <b>ist</b> am Ende.<span class="tr">einkaufen — глагол с отделяемой приставкой: ich kaufe … ein. По воскресеньям магазины в Германии почти всегда закрыты. ist в конце.</span></div></div>
       <div class="ex" data-say="Ich nehme einen Regenschirm, weil es regnet."><span class="de">Ich nehme einen Regenschirm, weil es regnet.</span><span class="tr">Я беру зонт, потому что идёт дождь.</span><div class="note">nehmen + Akkusativ: der Regenschirm → <b>einen</b> Regenschirm. Beim Wetter sagt man es: es regnet, es schneit.<span class="tr">nehmen + Akkusativ: der Regenschirm → einen Regenschirm. О погоде говорят с es: es regnet (идёт дождь), es schneit (идёт снег).</span></div></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Typische Fehler</h2>
+    <details class="sec">
+      <summary><h2>Typische Fehler<span class="tr"> · типичные ошибки</span></h2><span class="cnt"></span></summary>
       <div class="mist">
         <span><s>…, weil ich brauche es für die Arbeit.</s> → <span class="good">…, weil ich es für die Arbeit brauche.</span></span>
         <span class="fb">Nach weil steht das Verb am Ende.</span>
@@ -269,10 +285,10 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
         <span class="fb">Im Perfekt steht habe ganz am Ende.</span>
         <span class="tr">В Perfekt habe уходит в самый конец.</span>
       </div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Dialoge</h2>
+    <details class="sec">
+      <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
       <p class="fb" style="margin-bottom:4px">Beim Arzt</p>
       <div class="ex" data-say="Guten Tag! Warum sind Sie heute hier?"><span>– Guten Tag! Warum sind Sie heute hier?</span><span class="tr">– Здравствуйте! Почему вы сегодня здесь?</span><div class="note">Mit Warum? fragt man nach dem Grund. Die Antwort kommt mit weil.<span class="tr">Warum? — вопрос о причине. Отвечаем с weil.</span></div></div>
       <div class="ex" data-say="Ich bin hier, weil ich seit drei Tagen Fieber habe." data-voice="m"><span class="de">– Ich bin hier, weil ich seit drei Tagen Fieber habe.</span><span class="tr">– Я здесь, потому что у меня уже три дня температура.</span><div class="note">seit + Dativ: seit drei <b>Tagen</b>. Fieber haben = Temperatur haben. <b>habe</b> am Ende.<span class="tr">seit + Dativ: seit drei Tagen — уже три дня. Fieber haben — иметь температуру. habe в конце.</span></div></div>
@@ -287,37 +303,37 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       <div class="ex" data-say="Ich habe nicht angerufen, weil mein Akku leer ist." data-voice="m"><span class="de">– Ich habe nicht angerufen, weil mein Akku leer ist.</span><span class="tr">– Я не позвонил, потому что у меня сел телефон.</span><div class="note">Der Akku ist leer = das Handy hat keinen Strom. <b>ist</b> am Ende.<span class="tr">Der Akku ist leer — телефон сел. ist в конце.</span></div></div>
       <div class="ex" data-say="Na gut. Aber nächstes Mal rufen Sie bitte an!"><span>– Na gut. Aber nächstes Mal rufen Sie bitte an!</span><span class="tr">– Ну хорошо. Но в следующий раз, пожалуйста, позвоните!</span><div class="note">Imperativ mit Sie: Rufen Sie an! Die Vorsilbe <b>an</b> steht am Ende.<span class="tr">Повелительное наклонение с Sie: Rufen Sie an! Приставка an уходит в конец.</span></div></div>
       <div class="ex" data-say="Ja, natürlich. Das mache ich." data-voice="m"><span>– Ja, natürlich. Das mache ich.</span><span class="tr">– Да, конечно. Так и сделаю.</span><div class="note">Das steht auf Position 1, das Verb <b>mache</b> auf Position 2.<span class="tr">Das на 1-м месте, глагол mache на 2-м.</span></div></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Wortschatz</h2>
+    <details class="sec">
+      <summary><h2>Wortschatz<span class="tr"> · слова</span></h2><span class="cnt"></span></summary>
       <div class="words" data-words="weil"></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Übung</h2>
+    <details class="sec">
+      <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
       <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
       <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
       <div id="tasks-weil"></div>
       <p class="score" id="score-tasks-weil"></p>
-    </section>
+    </details>
 
-    <section>
-      <h2>Satzbau</h2>
+    <details class="sec">
+      <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
       <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz mit weil. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
       <p class="tr" style="margin-top:0">Соберите предложение с weil: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз, и оно вернётся.</p>
       <div id="build-weil"></div>
       <p class="score" id="score-build-weil"></p>
-    </section>
+    </details>
 
-    <section>
-      <h2>Kurztest</h2>
+    <details class="sec">
+      <summary><h2>Kurztest<span class="tr"> · короткий тест</span></h2><span class="cnt"></span></summary>
       <div id="test-weil"></div>
       <p class="score" id="score-weil"></p>
-    </section>
+    </details>
 
-    <section>
-      <h2>Fragen zur Lektion</h2>
+    <details class="sec">
+      <summary><h2>Fragen zur Lektion<span class="tr"> · вопросы к уроку</span></h2><span class="cnt"></span></summary>
       <p class="fb">Noch keine Fragen. Was ist in dieser Lektion unklar?</p>
       <form class="askForm">
         <label for="ask-weil" class="fb">Ihre Frage</label>
@@ -325,7 +341,8 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
         <button class="send" type="submit">Senden</button>
         <span class="fb askNote"></span>
       </form>
-    </section>
+    </details>
+      </div>
   </main>
 
   <main class="lesson" data-lesson="akkusativ">
@@ -337,8 +354,9 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
 
     <div class="video">Hier kommt das Video zur Lektion (YouTube)</div>
 
-    <section>
-      <h2>Erklärung</h2>
+    <div class="secs">
+    <details class="sec" open>
+      <summary><h2>Erklärung<span class="tr"> · объяснение</span></h2><span class="cnt"></span></summary>
       <p>Der Akkusativ antwortet auf die Frage <span class="de">wen?</span> oder <span class="de">was?</span> Meistens ist das die Person oder die Sache, die man hat, sucht, kauft oder sieht.</p>
       <p class="tr">Akkusativ отвечает на вопрос wen? (кого?) или was? (что?). Чаще всего это тот, кого или что мы имеем, ищем, покупаем, видим.</p>
       <div class="rule"><span class="de">haben</span> → Akkusativ: Ich habe <span class="de">einen</span> Hund.</div>
@@ -353,19 +371,19 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Beispiele</h2>
+    <details class="sec">
+      <summary><h2>Beispiele<span class="tr"> · примеры</span></h2><span class="cnt"></span></summary>
       <div class="ex" data-say="Ich habe einen Hund."><span class="de">Ich habe einen Hund.</span><span class="tr">У меня есть собака.</span></div>
       <div class="ex" data-say="Ich brauche einen Termin."><span class="de">Ich brauche einen Termin.</span><span class="tr">Мне нужна запись на приём.</span></div>
       <div class="ex" data-say="Ich suche eine Wohnung."><span class="de">Ich suche eine Wohnung.</span><span class="tr">Я ищу квартиру.</span></div>
       <div class="ex" data-say="Er hat ein Auto."><span class="de">Er hat ein Auto.</span><span class="tr">У него есть машина.</span></div>
       <div class="ex" data-say="Wir sehen den Bus."><span class="de">Wir sehen den Bus.</span><span class="tr">Мы видим автобус.</span></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Typische Fehler</h2>
+    <details class="sec">
+      <summary><h2>Typische Fehler<span class="tr"> · типичные ошибки</span></h2><span class="cnt"></span></summary>
       <div class="mist">
         <span><s>Ich habe ein Hund.</s> → <span class="good">Ich habe einen Hund.</span></span>
         <span class="fb">Der Hund ist maskulin. Nach haben braucht man einen.</span>
@@ -376,27 +394,27 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
         <span class="fb">Auch brauchen verlangt den Akkusativ: der → den.</span>
         <span class="tr">brauchen тоже требует Akkusativ: der → den.</span>
       </div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Wortschatz</h2>
+    <details class="sec">
+      <summary><h2>Wortschatz<span class="tr"> · слова</span></h2><span class="cnt"></span></summary>
       <div class="words" data-words="akkusativ"></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Übung</h2>
+    <details class="sec">
+      <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
       <p class="fb" style="margin-bottom:4px">Wählen Sie das richtige Wort.</p>
       <div id="tasks"></div>
-    </section>
+    </details>
 
-    <section>
-      <h2>Kurztest</h2>
+    <details class="sec">
+      <summary><h2>Kurztest<span class="tr"> · короткий тест</span></h2><span class="cnt"></span></summary>
       <div id="test"></div>
       <p class="score" id="score"></p>
-    </section>
+    </details>
 
-    <section>
-      <h2>Fragen zur Lektion</h2>
+    <details class="sec">
+      <summary><h2>Fragen zur Lektion<span class="tr"> · вопросы к уроку</span></h2><span class="cnt"></span></summary>
       <p class="fb">Noch keine Fragen. Was ist in dieser Lektion unklar?</p>
       <form class="askForm">
         <label for="ask" class="fb">Ihre Frage</label>
@@ -404,7 +422,8 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
         <button class="send" type="submit">Senden</button>
         <span class="fb askNote"></span>
       </form>
-    </section>
+    </details>
+      </div>
   </main>
 
   <footer>
@@ -574,9 +593,12 @@ const wordHtml = ([de, ru]) => `
   <div><div class="de">${de}</div><div class="tr">${ru}</div></div></div>`;
 // список слов или группы [заголовок, перевод, слова]
 document.querySelectorAll('[data-words]').forEach(box => {
-  box.innerHTML = WORDS[box.dataset.words].map(it => Array.isArray(it[2])
-    ? `<h3 class="part">${it[0]}<span class="tr"> · ${it[1]}</span></h3>` + it[2].map(wordHtml).join('')
-    : wordHtml(it)).join('');
+  const list = WORDS[box.dataset.words];
+  if (!Array.isArray(list[0][2])) { box.innerHTML = list.map(wordHtml).join(''); return; }
+  box.classList.remove('words');
+  box.innerHTML = list.map(([de, ru, ws], k) => `<details class="sub"${k ? '' : ' open'}>
+    <summary>${de}<span class="tr"> · ${ru}</span> <span class="cnt">${ws.length}</span></summary>
+    <div class="words">${ws.map(wordHtml).join('')}</div></details>`).join('');
 });
 
 // Aussprache: готовые mp3 (голоса из видео, tools/site_audio.py) → audio/<slug>.mp3; нет файла — голос браузера
@@ -604,16 +626,32 @@ function browserSay(text) {
   } catch (_) {}
 }
 
+// число внутри свёрнутого раздела: «8 Sätze», «22 Aufgaben» …
+function counts() {
+  document.querySelectorAll('details.sec').forEach(d => {
+    const c = (sel) => d.querySelectorAll(sel).length;
+    const n = c('.task, .build') ? [c('.task, .build'), 'Aufgaben'] : c('.word') ? [c('.word'), 'Wörter']
+      : c('.mist') ? [c('.mist'), 'Fehler'] : c('.ex') > 1 ? [c('.ex'), 'Sätze'] : null;
+    d.querySelector('.cnt').textContent = n ? n.join(' ') : '';
+  });
+}
+
 // Übung und Kurztest: ein Motor „richtige Antwort wählen“
 function quiz(rootId, items, onDone) {
   const root = document.getElementById(rootId);
   let answered = 0, right = 0;
-  root.innerHTML = items.map((it, i) => `${it.part ? '<h3 class="part">' + it.part + '</h3>' : ''}
+  // части (it.part) — вложенные раскрывающиеся блоки, первая открыта
+  let h = '', group = 0;
+  items.forEach((it, i) => {
+    if (it.part) h += (group++ ? '</details>' : '') + `<details class="sub"${group > 1 ? '' : ' open'}><summary>${it.part}</summary>`;
+    h += `
     <div class="task" data-i="${i}">
       <div>${it.q}</div>
       <div class="opts">${it.o.map(o => `<button type="button">${o}</button>`).join('')}</div>
       <div class="fb"></div>
-    </div>`).join('');
+    </div>`;
+  });
+  root.innerHTML = h + (group ? '</details>' : '');
   root.addEventListener('click', e => {
     const b = e.target.closest('.opts button'); if (!b) return;
     const task = b.closest('.task'); if (task.dataset.done) return;
@@ -741,5 +779,6 @@ function show() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', show);
+counts();
 show(); renderList();
 </script>
