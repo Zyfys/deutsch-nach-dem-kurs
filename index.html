@@ -1,0 +1,640 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jede Stunde aus dem Integrationskurs: erklärt und zum Üben.">
+<title>Deutsch nach dem Kurs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: как у Google — белый лист, одна центральная колонка, чёрный текст, синие ссылки.
+   Весь текст на немецком; .tr — перевод на выбранный язык, виден только при включённом переключателе */
+:root {
+  --bg: #ffffff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --soft: #f8f9fa;
+  --link: #1a0dab;
+  --ok: #188038;
+  --bad: #c5221f;
+  --trc: #1a73e8;
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.55 var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+body:not(.tr-on) .tr { display: none; }
+.tr { color: var(--trc); font-size: .95em; }
+.why { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; vertical-align: 2px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
+.why[aria-expanded="true"] { background: var(--trc); color: var(--bg); }
+.note { margin-top: 6px; padding: 8px 12px; background: var(--soft); border-left: 3px solid var(--trc); font-size: 15px; }
+.note .tr { display: block; margin-top: 4px; }
+
+.top { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding-block: 16px; font-size: 14px; }
+.trsw { display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.trsw button { border: 0; background: none; padding: 4px 6px; cursor: pointer; color: var(--link); border-radius: 4px; }
+.trsw button[aria-pressed="true"] { color: var(--fg); background: var(--soft); }
+.trsw button:disabled { color: var(--muted); cursor: default; }
+.btn-in { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; color: var(--link); }
+
+/* ---------- Startseite ---------- */
+.home { max-width: 640px; margin: 0 auto; padding-top: 9vh; display: grid; gap: 28px; }
+.logo { text-align: center; font-size: clamp(36px, 9vw, 60px); letter-spacing: -1.5px; text-wrap: balance; font-weight: normal; margin: 0; line-height: 1; }
+.logo small { display: block; font-size: 15px; letter-spacing: 0; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+.search { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 24px; padding: 0 18px; height: 48px; }
+.search:hover, .search:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
+.search svg { flex: none; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; background: transparent; color: var(--fg); }
+.levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.levels button { border: 1px solid var(--soft); background: var(--soft); border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+.levels button:hover { border-color: var(--line); }
+.levels button[aria-pressed="true"] { border-color: var(--fg); }
+
+.list h2 { font-size: 14px; font-weight: normal; color: var(--muted); margin: 0 0 6px; }
+.list ul { list-style: none; margin: 0; padding: 0; }
+.list li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); align-items: baseline; }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list .d, .list .l { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.list .t { min-width: 0; }
+.list .t > span { color: var(--muted); }
+.empty { color: var(--muted); padding-block: 10px; }
+
+footer { max-width: 640px; margin: 64px auto 0; padding-block: 18px 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+footer a { color: var(--muted); }
+.note { text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ---------- Lektion ---------- */
+.lesson-top { display: flex; align-items: center; gap: 12px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); flex-wrap: wrap; }
+.lesson-top .mini { font-size: 20px; color: var(--fg); letter-spacing: -.5px; }
+.lesson-top .search { height: 40px; flex: 1 1 240px; max-width: 480px; }
+.lesson-top .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: 14px; }
+
+.lesson { max-width: 680px; margin: 0 auto; padding-top: 24px; display: grid; gap: 36px; }
+.meta { font-size: 14px; color: var(--muted); }
+.lesson h1 { font-size: 30px; font-weight: normal; margin: 4px 0 0; line-height: 1.25; text-wrap: balance; }
+.video { aspect-ratio: 16 / 9; max-width: 100%; background: var(--soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; }
+section h2 { font-size: 20px; font-weight: normal; margin: 0 0 10px; }
+section p { margin: 0 0 10px; }
+p.tr { margin-top: -6px; }
+.rule { border-left: 3px solid var(--fg); padding: 4px 0 4px 14px; margin: 14px 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: normal; color: var(--muted); font-size: 14px; }
+.de { font-weight: bold; }
+.ex { display: grid; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.mist { display: grid; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.mist s { color: var(--bad); }
+.mist .good { color: var(--ok); }
+
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
+.word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+.word div { min-width: 0; }
+.say { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; }
+.say:hover { background: var(--soft); }
+
+.task { padding-block: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+.opts button:hover { background: var(--soft); }
+.opts button.right { border-color: var(--ok); color: var(--ok); }
+.opts button.wrong { border-color: var(--bad); color: var(--bad); }
+.fb { font-size: 14px; color: var(--muted); }
+.fb b { font-weight: normal; }
+.fb .y { color: var(--ok); } .fb .n { color: var(--bad); }
+.score { font-size: 15px; }
+.part { font-size: 16px; font-weight: bold; margin: 22px 0 2px; }
+.part .tr { font-weight: normal; }
+
+/* Satzbau: Wörter antippen, sie wandern in die Zeile */
+.build { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.slot { min-height: 46px; padding: 6px 0; border-bottom: 2px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.slot:empty::before { content: '…'; color: var(--muted); }
+.build.ok .slot { border-color: var(--ok); }
+.build.no .slot { border-color: var(--bad); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+.chip:hover { background: var(--soft); }
+.slot .chip { border-color: var(--fg); }
+.chip:disabled { cursor: default; background: var(--bg); }
+.check { justify-self: start; border: 1px solid var(--line); background: var(--soft); border-radius: 4px; padding: 6px 16px; cursor: pointer; }
+.check[hidden] { display: none; }
+
+textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 10px; resize: vertical; background: var(--bg); color: var(--fg); }
+.send { margin-top: 8px; border: 1px solid var(--line); background: var(--soft); border-radius: 4px; padding: 8px 16px; cursor: pointer; }
+.back { font-size: 14px; }
+
+@media (max-width: 520px) {
+  .list li { grid-template-columns: 1fr auto; }
+  .list .d { grid-column: 1 / -1; }
+  .lesson h1 { font-size: 25px; }
+}
+</style>
+
+<!-- ================= Startseite ================= -->
+<div id="home">
+  <div class="top">
+    <div class="trsw" role="group" aria-label="Übersetzung">
+      Übersetzung:
+      <button type="button" data-tr="off">Aus</button>
+      <button type="button" data-tr="ru">Русский</button>
+      <button type="button" disabled title="bald">Українська</button>
+    </div>
+    <button class="btn-in" type="button" onclick="this.textContent='Kommt bald'">Anmelden</button>
+  </div>
+
+  <main class="home">
+    <h1 class="logo">Deutsch nach dem Kurs<small>Jede Stunde aus dem Integrationskurs: erklärt und zum Üben<span class="tr" style="display:block">Каждый урок интеграционного курса: с объяснением и упражнениями</span></small></h1>
+
+    <label class="search" for="q">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9aa0a6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
+      <input id="q" type="search" placeholder="Thema suchen: Akkusativ, Perfekt, Termin …" autocomplete="off">
+    </label>
+
+    <div class="levels" id="levels">
+      <button type="button" data-lv="A1">A1</button>
+      <button type="button" data-lv="A2">A2</button>
+      <button type="button" data-lv="B1">B1</button>
+      <button type="button" data-lv="B2">B2</button>
+      <button type="button" data-lv="C1">C1</button>
+      <button type="button" data-lv="C2">C2</button>
+      <button type="button" data-lv="exam">Prüfungen</button>
+    </div>
+
+    <div class="list">
+      <h2 id="listTitle">Neueste Lektionen</h2>
+      <ul id="lessons"></ul>
+    </div>
+
+  </main>
+
+  <footer>
+    <a href="#home">Über uns</a>
+    <a href="https://www.youtube.com/@Deutsch_nach_dem_Kurs" target="_blank" rel="noopener">YouTube</a>
+    <a href="#home">Fragen</a>
+  </footer>
+</div>
+
+<!-- ================= Lektion ================= -->
+<div id="lesson" hidden>
+  <div class="lesson-top">
+    <a class="mini" href="#home">Deutsch nach dem Kurs</a>
+    <label class="search" for="q2">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9aa0a6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
+      <input id="q2" type="search" placeholder="Thema suchen" autocomplete="off">
+    </label>
+    <div class="right">
+      <div class="trsw" role="group" aria-label="Übersetzung">
+        Übersetzung:
+        <button type="button" data-tr="off">Aus</button>
+        <button type="button" data-tr="ru">Русский</button>
+      </div>
+      <button class="btn-in" type="button" onclick="this.textContent='Kommt bald'">Anmelden</button>
+    </div>
+  </div>
+
+  <main class="lesson" data-lesson="weil">
+    <div>
+      <a class="back" href="#home">← Alle Lektionen</a>
+      <div class="meta" style="margin-top:14px">A2.1 · Grammatik · Integrationskurs, 08.12.</div>
+      <h1>weil: einen Grund nennen</h1>
+    </div>
+
+    <div class="video" style="padding:0"><iframe src="https://www.youtube-nocookie.com/embed/s0GBb2hjT7M" title="weil: Video zur Lektion" style="width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+
+    <section>
+      <h2>Erklärung</h2>
+      <p>Mit <span class="de">weil</span> nennt man einen Grund. Der Satz mit weil antwortet auf die Frage <span class="de">Warum?</span></p>
+      <p class="tr">weil значит «потому что». Предложение с weil называет причину и отвечает на вопрос Warum? (почему?).</p>
+      <div class="rule"><span class="de">weil</span> → Verb ans Ende: Ich komme heute nicht, weil ich krank <span class="de">bin</span>.</div>
+      <p class="tr" style="margin-top:-4px">Я сегодня не приду, потому что болею.</p>
+      <p>Vor <span class="de">weil</span> steht immer ein Komma. Gibt es zwei Verben (mit müssen, können oder im Perfekt), steht das konjugierte Verb ganz am Ende.</p>
+      <p class="tr">Перед weil всегда ставится запятая. Если глаголов два (с müssen, können или в Perfekt), в самый конец уходит тот, который изменяется по лицам: muss, kann, habe.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Satz</th><th>weil …</th><th>Ende</th></tr></thead>
+          <tbody>
+            <tr><td>Ich komme heute nicht,</td><td>weil ich krank</td><td><b>bin</b>.</td></tr>
+            <tr><td>Ich lerne Deutsch,</td><td>weil ich in Deutschland</td><td><b>lebe</b>.</td></tr>
+            <tr><td>Ich komme nicht,</td><td>weil ich</td><td>arbeiten <b>muss</b>.</td></tr>
+            <tr><td>Ich bin müde,</td><td>weil ich viel</td><td>gearbeitet <b>habe</b>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">Auf die Frage <span class="de">Warum?</span> antworten wir mit einem ganzen Satz:</p>
+      <p class="tr">На вопрос Warum? отвечаем целым предложением:</p>
+      <div class="ex"><span>– Warum kommen Sie später?</span><span class="de">– Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">– Почему вы придёте позже? – Я приду позже, потому что мой поезд опаздывает.</span><div class="note">Auf Warum? antworten wir mit einem ganzen Satz. Im Gespräch hört man auch nur „Weil …“, aber wir üben den ganzen Satz.<span class="tr">На Warum? отвечаем целым предложением. В разговоре можно услышать и короткое «Weil …», но мы тренируем полное предложение.</span></div></div>
+    </section>
+
+    <section>
+      <h2>Beispiele aus dem Alltag</h2>
+      <div class="ex"><span class="de">Ich nehme eine Tablette, weil ich Kopfschmerzen habe.</span><span class="tr">Я принимаю таблетку, потому что у меня болит голова.</span><div class="note">Nach weil steht <b>habe</b> am Ende. Kopfschmerzen gibt es nur im Plural: die Kopfschmerzen.<span class="tr">После weil глагол habe в конце. Kopfschmerzen — только во множественном числе: «Ich habe Kopfschmerzen» = у меня болит голова.</span></div></div>
+      <div class="ex"><span class="de">Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">Я приду позже, потому что мой поезд опаздывает.</span><div class="note">mein Zug = er, also <b>hat</b>, und das Verb steht am Ende. Verspätung haben sagt man für Zug, Bus und Flugzeug.<span class="tr">mein Zug = er, поэтому hat, и глагол в конце. Verspätung haben — «опаздывать», так говорят о поезде, автобусе, самолёте.</span></div></div>
+      <div class="ex"><span class="de">Ich gehe zum Jobcenter, weil ich einen Termin habe.</span><span class="tr">Я иду в Jobcenter, потому что у меня назначен приём.</span><div class="note">zum = zu dem. haben + Akkusativ: der Termin → <b>einen</b> Termin. <b>habe</b> steht am Ende.<span class="tr">zum = zu dem. haben → Akkusativ: der Termin → einen Termin. habe в конце.</span></div></div>
+      <div class="ex"><span class="de">Ich bleibe zu Hause, weil mein Kind krank ist.</span><span class="tr">Я остаюсь дома, потому что мой ребёнок болеет.</span><div class="note">zu Hause = wo? nach Hause = wohin? mein Kind = es, also <b>ist</b> am Ende.<span class="tr">zu Hause — где? (дома). nach Hause — куда? (домой). mein Kind = es, поэтому ist, и он в конце.</span></div></div>
+      <div class="ex"><span class="de">Wir suchen eine neue Wohnung, weil unsere Wohnung zu klein ist.</span><span class="tr">Мы ищем новую квартиру, потому что наша слишком маленькая.</span><div class="note">suchen + Akkusativ: die Wohnung bleibt <b>eine</b> Wohnung. zu klein = kleiner, als wir brauchen. <b>ist</b> am Ende.<span class="tr">suchen + Akkusativ: женский род не меняется — eine neue Wohnung. zu klein — слишком маленькая. ist в конце.</span></div></div>
+      <div class="ex"><span class="de">Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist.</span><span class="tr">Я учу немецкий каждый день, потому что скоро экзамен.</span><div class="note">jeden Tag ist Akkusativ: der Tag → jeden Tag. bald = in kurzer Zeit. <b>ist</b> am Ende.<span class="tr">jeden Tag — каждый день, винительный падеж: der Tag → jeden Tag. bald — скоро. ist в конце.</span></div></div>
+      <div class="ex"><span class="de">Ich kaufe heute viel ein, weil morgen Sonntag ist.</span><span class="tr">Сегодня я покупаю много, потому что завтра воскресенье.</span><div class="note">einkaufen ist trennbar: ich kaufe … ein. Am Sonntag sind die Geschäfte in Deutschland meistens geschlossen. <b>ist</b> am Ende.<span class="tr">einkaufen — глагол с отделяемой приставкой: ich kaufe … ein. По воскресеньям магазины в Германии почти всегда закрыты. ist в конце.</span></div></div>
+      <div class="ex"><span class="de">Ich nehme einen Regenschirm, weil es regnet.</span><span class="tr">Я беру зонт, потому что идёт дождь.</span><div class="note">nehmen + Akkusativ: der Regenschirm → <b>einen</b> Regenschirm. Beim Wetter sagt man es: es regnet, es schneit.<span class="tr">nehmen + Akkusativ: der Regenschirm → einen Regenschirm. О погоде говорят с es: es regnet (идёт дождь), es schneit (идёт снег).</span></div></div>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <div class="mist">
+        <span><s>…, weil ich brauche es für die Arbeit.</s> → <span class="good">…, weil ich es für die Arbeit brauche.</span></span>
+        <span class="fb">Nach weil steht das Verb am Ende.</span>
+        <span class="tr">После weil глагол стоит в конце.</span>
+      </div>
+      <div class="mist">
+        <span><s>Ich bin froh weil heute Freitag ist.</s> → <span class="good">Ich bin froh, weil heute Freitag ist.</span></span>
+        <span class="fb">Vor weil steht ein Komma.</span>
+        <span class="tr">Перед weil нужна запятая.</span>
+      </div>
+      <div class="mist">
+        <span><s>…, weil ich habe die Prüfung bestanden.</s> → <span class="good">…, weil ich die Prüfung bestanden habe.</span></span>
+        <span class="fb">Im Perfekt steht habe ganz am Ende.</span>
+        <span class="tr">В Perfekt habe уходит в самый конец.</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Dialoge</h2>
+      <p class="fb" style="margin-bottom:4px">Beim Arzt</p>
+      <div class="ex"><span>– Guten Tag! Warum sind Sie heute hier?</span><span class="tr">– Здравствуйте! Почему вы сегодня здесь?</span><div class="note">Mit Warum? fragt man nach dem Grund. Die Antwort kommt mit weil.<span class="tr">Warum? — вопрос о причине. Отвечаем с weil.</span></div></div>
+      <div class="ex"><span class="de">– Ich bin hier, weil ich seit drei Tagen Fieber habe.</span><span class="tr">– Я здесь, потому что у меня уже три дня температура.</span><div class="note">seit + Dativ: seit drei <b>Tagen</b>. Fieber haben = Temperatur haben. <b>habe</b> am Ende.<span class="tr">seit + Dativ: seit drei Tagen — уже три дня. Fieber haben — иметь температуру. habe в конце.</span></div></div>
+      <div class="ex"><span>– Und warum kommen Sie erst heute?</span><span class="tr">– А почему вы пришли только сегодня?</span><div class="note">erst heute = heute und nicht früher.<span class="tr">erst heute — только сегодня, а не раньше.</span></div></div>
+      <div class="ex"><span class="de">– Ich komme erst heute, weil ich keinen Termin bekommen habe.</span><span class="tr">– Я пришёл только сегодня, потому что не получил запись на приём.</span><div class="note">Perfekt: bekommen <b>habe</b>, habe steht ganz am Ende. der Termin → <b>keinen</b> Termin (Akkusativ).<span class="tr">Perfekt: bekommen habe, habe в самом конце. der Termin → keinen Termin (Akkusativ).</span></div></div>
+      <div class="ex"><span>– Gut. Dann schreibe ich Sie eine Woche krank.</span><span class="tr">– Хорошо. Тогда я выпишу вам больничный на неделю.</span><div class="note">krankschreiben: Der Arzt schreibt Sie krank, dann bekommen Sie eine Krankmeldung für die Arbeit. Nach dann steht das Verb auf Position 2.<span class="tr">krankschreiben — выписать больничный. После dann глагол на 2-м месте: Dann schreibe ich …</span></div></div>
+      <div class="ex"><span class="de">– Danke! Das ist gut, weil ich wirklich nicht arbeiten kann.</span><span class="tr">– Спасибо! Это хорошо, потому что я правда не могу работать.</span><div class="note">Zwei Verben: arbeiten <b>kann</b>. kann steht ganz am Ende.<span class="tr">Два глагола: arbeiten kann. kann в самом конце.</span></div></div>
+      <p class="fb" style="margin:18px 0 4px">Bei der Arbeit</p>
+      <div class="ex"><span>– Sie sind heute spät! Was ist passiert?</span><span class="tr">– Вы сегодня поздно! Что случилось?</span><div class="note">Was ist passiert? ist Perfekt von passieren, mit sein.<span class="tr">Was ist passiert? — Что случилось? Perfekt от passieren образуется с sein.</span></div></div>
+      <div class="ex"><span class="de">– Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat.</span><span class="tr">– Извините! Я опоздал, потому что электричка сегодня опаздывает.</span><div class="note">zu spät kommen = nicht pünktlich sein. die S-Bahn = sie, also <b>hat</b> am Ende.<span class="tr">zu spät kommen — опаздывать. die S-Bahn — городская электричка; она = sie, поэтому hat в конце.</span></div></div>
+      <div class="ex"><span>– Okay. Und warum haben Sie nicht angerufen?</span><span class="tr">– Ладно. А почему вы не позвонили?</span><div class="note">anrufen ist trennbar. Im Perfekt: an<b>ge</b>rufen.<span class="tr">anrufen — с отделяемой приставкой. В Perfekt ge встаёт внутрь: angerufen.</span></div></div>
+      <div class="ex"><span class="de">– Ich habe nicht angerufen, weil mein Akku leer ist.</span><span class="tr">– Я не позвонил, потому что у меня сел телефон.</span><div class="note">Der Akku ist leer = das Handy hat keinen Strom. <b>ist</b> am Ende.<span class="tr">Der Akku ist leer — телефон сел. ist в конце.</span></div></div>
+      <div class="ex"><span>– Na gut. Aber nächstes Mal rufen Sie bitte an!</span><span class="tr">– Ну хорошо. Но в следующий раз, пожалуйста, позвоните!</span><div class="note">Imperativ mit Sie: Rufen Sie an! Die Vorsilbe <b>an</b> steht am Ende.<span class="tr">Повелительное наклонение с Sie: Rufen Sie an! Приставка an уходит в конец.</span></div></div>
+      <div class="ex"><span>– Ja, natürlich. Das mache ich.</span><span class="tr">– Да, конечно. Так и сделаю.</span><div class="note">Das steht auf Position 1, das Verb <b>mache</b> auf Position 2.<span class="tr">Das на 1-м месте, глагол mache на 2-м.</span></div></div>
+    </section>
+
+    <section>
+      <h2>Wortschatz</h2>
+      <div class="words" data-words="weil"></div>
+    </section>
+
+    <section>
+      <h2>Übung</h2>
+      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
+      <div id="tasks-weil"></div>
+      <p class="score" id="score-tasks-weil"></p>
+    </section>
+
+    <section>
+      <h2>Satzbau</h2>
+      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz mit weil. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr" style="margin-top:0">Соберите предложение с weil: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз, и оно вернётся.</p>
+      <div id="build-weil"></div>
+      <p class="score" id="score-build-weil"></p>
+    </section>
+
+    <section>
+      <h2>Kurztest</h2>
+      <div id="test-weil"></div>
+      <p class="score" id="score-weil"></p>
+    </section>
+
+    <section>
+      <h2>Fragen zur Lektion</h2>
+      <p class="fb">Noch keine Fragen. Was ist in dieser Lektion unklar?</p>
+      <form class="askForm">
+        <label for="ask-weil" class="fb">Ihre Frage</label>
+        <textarea id="ask-weil" placeholder="Zum Beispiel: Warum steht „muss“ ganz am Ende?"></textarea>
+        <button class="send" type="submit">Senden</button>
+        <span class="fb askNote"></span>
+      </form>
+    </section>
+  </main>
+
+  <main class="lesson" data-lesson="akkusativ">
+    <div>
+      <a class="back" href="#home">← Alle Lektionen</a>
+      <div class="meta" style="margin-top:14px">A1 · Grammatik · Beispiellektion</div>
+      <h1>Akkusativ: wen? was?</h1>
+    </div>
+
+    <div class="video">Hier kommt das Video zur Lektion (YouTube)</div>
+
+    <section>
+      <h2>Erklärung</h2>
+      <p>Der Akkusativ antwortet auf die Frage <span class="de">wen?</span> oder <span class="de">was?</span> Meistens ist das die Person oder die Sache, die man hat, sucht, kauft oder sieht.</p>
+      <p class="tr">Akkusativ отвечает на вопрос wen? (кого?) или was? (что?). Чаще всего это тот, кого или что мы имеем, ищем, покупаем, видим.</p>
+      <div class="rule"><span class="de">haben</span> → Akkusativ: Ich habe <span class="de">einen</span> Hund.</div>
+      <p>Nur das Maskulinum ändert sich: <span class="de">der → den</span>, <span class="de">ein → einen</span>. Feminin, Neutrum und Plural bleiben gleich.</p>
+      <p class="tr">Меняется только мужской род: der → den, ein → einen. Женский, средний род и множественное число остаются как были.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr></thead>
+          <tbody>
+            <tr><td>Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+            <tr><td>Akkusativ</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Beispiele</h2>
+      <div class="ex"><span class="de">Ich habe einen Hund.</span><span class="tr">У меня есть собака.</span></div>
+      <div class="ex"><span class="de">Ich brauche einen Termin.</span><span class="tr">Мне нужна запись на приём.</span></div>
+      <div class="ex"><span class="de">Ich suche eine Wohnung.</span><span class="tr">Я ищу квартиру.</span></div>
+      <div class="ex"><span class="de">Er hat ein Auto.</span><span class="tr">У него есть машина.</span></div>
+      <div class="ex"><span class="de">Wir sehen den Bus.</span><span class="tr">Мы видим автобус.</span></div>
+    </section>
+
+    <section>
+      <h2>Typische Fehler</h2>
+      <div class="mist">
+        <span><s>Ich habe ein Hund.</s> → <span class="good">Ich habe einen Hund.</span></span>
+        <span class="fb">Der Hund ist maskulin. Nach haben braucht man einen.</span>
+        <span class="tr">der Hund — мужской род, после haben нужен einen.</span>
+      </div>
+      <div class="mist">
+        <span><s>Ich brauche der Termin.</s> → <span class="good">Ich brauche den Termin.</span></span>
+        <span class="fb">Auch brauchen verlangt den Akkusativ: der → den.</span>
+        <span class="tr">brauchen тоже требует Akkusativ: der → den.</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wortschatz</h2>
+      <div class="words" data-words="akkusativ"></div>
+    </section>
+
+    <section>
+      <h2>Übung</h2>
+      <p class="fb" style="margin-bottom:4px">Wählen Sie das richtige Wort.</p>
+      <div id="tasks"></div>
+    </section>
+
+    <section>
+      <h2>Kurztest</h2>
+      <div id="test"></div>
+      <p class="score" id="score"></p>
+    </section>
+
+    <section>
+      <h2>Fragen zur Lektion</h2>
+      <p class="fb">Noch keine Fragen. Was ist in dieser Lektion unklar?</p>
+      <form class="askForm">
+        <label for="ask" class="fb">Ihre Frage</label>
+        <textarea id="ask" placeholder="Zum Beispiel: Warum „eine Wohnung“ und nicht „einen“?"></textarea>
+        <button class="send" type="submit">Senden</button>
+        <span class="fb askNote"></span>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home">Über uns</a>
+    <a href="https://www.youtube.com/@Deutsch_nach_dem_Kurs" target="_blank" rel="noopener">YouTube</a>
+    <a href="#home">Fragen</a>
+  </footer>
+</div>
+
+<script>
+const LESSONS = [
+  { d: '08.12', t: 'weil', s: 'Ich komme heute nicht, weil ich krank bin.', lv: 'A2', open: 'weil' },
+  { d: '06.12', t: 'Akkusativ', s: 'wen? was?', lv: 'A1', open: 'akkusativ' },
+];
+const LV_NAME = { exam: 'Prüfung' };
+let level = null;
+
+function renderList() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const items = LESSONS.filter(l =>
+    (!level || l.lv === level) &&
+    (!q || (l.t + ' ' + l.s).toLowerCase().includes(q)));
+  document.getElementById('listTitle').textContent =
+    level ? (level === 'exam' ? 'Prüfungen' : 'Niveau ' + level) : 'Neueste Lektionen';
+  const ul = document.getElementById('lessons');
+  ul.innerHTML = items.length ? items.map(l => `
+    <li><span class="d">${l.d}</span>
+      <span class="t">${l.open ? '<a href="#lesson/' + l.open + '">' + l.t + '</a>' : l.t} <span>· ${l.s}</span></span>
+      <span class="l">${LV_NAME[l.lv] || l.lv}</span></li>`).join('')
+    : '<li class="empty" style="display:block">Nichts gefunden. Versuchen Sie ein anderes Wort.</li>';
+}
+document.getElementById('q').addEventListener('input', renderList);
+document.getElementById('levels').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  level = level === b.dataset.lv ? null : b.dataset.lv;
+  document.querySelectorAll('#levels button').forEach(x => x.setAttribute('aria-pressed', x.dataset.lv === level));
+  renderList();
+});
+document.getElementById('q2').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { document.getElementById('q').value = e.target.value; location.hash = 'home'; show(); renderList(); }
+});
+
+// Erklärung zu jedem Satz: кнопка «!» в конце немецкой фразы раскрывает .note
+document.querySelectorAll('.ex .note').forEach((note, i) => {
+  note.hidden = true; note.id = 'note' + i;
+  note.parentElement.firstElementChild.insertAdjacentHTML('beforeend',
+    `<button type="button" class="why" aria-expanded="false" aria-controls="note${i}" aria-label="Erklärung">!</button>`);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.why'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+});
+
+// Übersetzung an/aus (запоминается в браузере)
+function setTr(v) {
+  document.body.classList.toggle('tr-on', v === 'ru');
+  document.querySelectorAll('[data-tr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tr === v));
+  try { localStorage.setItem('tr', v); } catch (_) {}
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tr]'); if (b) setTr(b.dataset.tr);
+});
+let trSaved = 'off';
+try { trSaved = localStorage.getItem('tr') || 'off'; } catch (_) {}
+setTr(trSaved);
+
+// Wortschatz mit Aussprache (deutsche Browserstimme)
+const WORDS = {
+  akkusativ: [
+    ['der Hund', 'собака'], ['der Termin', 'запись, приём'], ['die Wohnung', 'квартира'],
+    ['das Auto', 'машина'], ['der Bus', 'автобус'], ['haben', 'иметь'],
+    ['brauchen', 'нуждаться'], ['suchen', 'искать'], ['sehen', 'видеть'],
+  ],
+  weil: [
+    ['weil', 'потому что'], ['der Grund', 'причина'], ['die Tablette', 'таблетка'],
+    ['die Kopfschmerzen', 'головная боль'], ['das Fieber', 'температура'], ['die Verspätung', 'опоздание, задержка'],
+    ['der Termin', 'запись, приём'], ['die Prüfung', 'экзамен'], ['der Regenschirm', 'зонт'],
+    ['der Akku', 'аккумулятор (телефона)'], ['krankschreiben', 'выписать больничный'], ['verpassen', 'пропустить, опоздать на'],
+  ],
+};
+const speaker = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4"/></svg>';
+document.querySelectorAll('[data-words]').forEach(box => {
+  box.innerHTML = WORDS[box.dataset.words].map(([de, ru]) => `
+  <div class="word"><button class="say" type="button" data-say="${de}" aria-label="Aussprache: ${de}">${speaker}</button>
+  <div><div class="de">${de}</div><div class="tr">${ru}</div></div></div>`).join('');
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  try {
+    const u = new SpeechSynthesisUtterance(b.dataset.say);
+    u.lang = 'de-DE'; u.rate = .85;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de'));
+    if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (_) {}
+});
+
+// Übung und Kurztest: ein Motor „richtige Antwort wählen“
+function quiz(rootId, items, onDone) {
+  const root = document.getElementById(rootId);
+  let answered = 0, right = 0;
+  root.innerHTML = items.map((it, i) => `${it.part ? '<h3 class="part">' + it.part + '</h3>' : ''}
+    <div class="task" data-i="${i}">
+      <div>${it.q}</div>
+      <div class="opts">${it.o.map(o => `<button type="button">${o}</button>`).join('')}</div>
+      <div class="fb"></div>
+    </div>`).join('');
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.opts button'); if (!b) return;
+    const task = b.closest('.task'); if (task.dataset.done) return;
+    const it = items[task.dataset.i];
+    const ok = b.textContent === it.a;
+    task.dataset.done = 1; answered++; if (ok) right++;
+    task.querySelectorAll('.opts button').forEach(x => {
+      if (x.textContent === it.a) x.classList.add('right');
+      else if (x === b) x.classList.add('wrong');
+    });
+    task.querySelector('.fb').innerHTML = (ok ? '<b class="y">Richtig.</b> ' : '<b class="n">Falsch.</b> ') + it.why +
+      (it.ru ? '<div class="tr">' + it.ru + '</div>' : '');
+    if (onDone && answered === items.length) onDone(right, items.length);
+  });
+}
+quiz('tasks', [
+  { q: 'Ich brauche ___ Termin.', o: ['ein', 'einen', 'eine'], a: 'einen', why: 'Der Termin ist maskulin: ein → einen.', ru: 'der Termin — мужской род: ein → einen.' },
+  { q: 'Ich suche ___ Wohnung.', o: ['einen', 'eine', 'ein'], a: 'eine', why: 'Die Wohnung ist feminin: eine bleibt eine.', ru: 'die Wohnung — женский род: eine не меняется.' },
+  { q: 'Er hat ___ Auto.', o: ['einen', 'eine', 'ein'], a: 'ein', why: 'Das Auto ist neutral: ein bleibt ein.', ru: 'das Auto — средний род: ein не меняется.' },
+  { q: 'Wir sehen ___ Bus.', o: ['der', 'den', 'dem'], a: 'den', why: 'Der Bus ist maskulin: der → den.', ru: 'der Bus — мужской род: der → den.' },
+]);
+quiz('test', [
+  { q: 'Welcher Satz ist richtig?', o: ['Ich habe ein Hund.', 'Ich habe einen Hund.'], a: 'Ich habe einen Hund.', why: 'haben → Akkusativ: der Hund → einen Hund.', ru: 'haben → Akkusativ: der Hund → einen Hund.' },
+  { q: 'Auf welche Frage antwortet der Akkusativ?', o: ['wer?', 'wen? was?', 'wem?'], a: 'wen? was?', why: 'Mit wer? fragt man nach dem Nominativ, mit wem? nach dem Dativ.', ru: 'wer? — Nominativ, wem? — Dativ.' },
+  { q: 'Was ändert sich im Akkusativ?', o: ['nur das Maskulinum', 'alle Genera', 'nur der Plural'], a: 'nur das Maskulinum', why: 'der → den, ein → einen. Alles andere bleibt wie im Nominativ.', ru: 'der → den, ein → einen. Остальное как в Nominativ.' },
+], (r, n) => { document.getElementById('score').textContent = `Ergebnis: ${r} von ${n}.`; });
+
+const P = (de, ru) => `${de}<span class="tr"> · ${ru}</span>`;
+quiz('tasks-weil', [
+  { part: P('Teil 1: Das Verb steht am Ende', 'Часть 1: глагол в конце'),
+    q: 'Ich bleibe heute zu Hause, weil ich krank ___.', o: ['bin', 'ist', 'habe'], a: 'bin', why: 'ich bin. Nach weil steht das Verb am Ende.', ru: 'ich bin. После weil глагол в конце.' },
+  { q: 'Ich komme später, weil mein Zug Verspätung ___.', o: ['hat', 'habe', 'ist'], a: 'hat', why: 'mein Zug = er: er hat.', ru: 'mein Zug = er: er hat.' },
+  { q: 'Meine Tochter isst nichts, weil sie keinen Hunger ___.', o: ['hat', 'haben', 'ist'], a: 'hat', why: 'sie hat. Das Verb steht ganz am Ende.', ru: 'sie hat. Глагол в самом конце.' },
+  { q: 'Wir kaufen ein neues Sofa, weil das alte kaputt ___.', o: ['ist', 'sind', 'hat'], a: 'ist', why: 'das alte (Sofa) = es: es ist.', ru: 'das alte (Sofa) = es: es ist.' },
+  { q: 'Welcher Satz ist richtig?', o: ['Ich trinke Kaffee, weil ich bin müde.', 'Ich trinke Kaffee, weil ich müde bin.'], a: 'Ich trinke Kaffee, weil ich müde bin.', why: 'Nach weil steht das Verb am Ende: … müde bin.', ru: 'После weil глагол в конце: … müde bin.' },
+  { q: 'Welcher Satz ist richtig?', o: ['Ich nehme den Bus, weil mein Auto ist in der Werkstatt.', 'Ich nehme den Bus, weil mein Auto in der Werkstatt ist.'], a: 'Ich nehme den Bus, weil mein Auto in der Werkstatt ist.', why: 'ist steht am Ende, nach „in der Werkstatt“.', ru: 'ist уходит в конец, после «in der Werkstatt».' },
+  { q: 'Wir gehen nicht in den Park, weil ___.', o: ['es regnet heute', 'es heute regnet'], a: 'es heute regnet', why: 'regnet steht ganz am Ende, heute davor.', ru: 'regnet в самом конце, heute перед ним.' },
+  { q: 'Ich lerne jeden Abend, weil ___.', o: ['die Prüfung ist bald', 'die Prüfung bald ist'], a: 'die Prüfung bald ist', why: 'ist steht am Ende.', ru: 'ist уходит в конец.' },
+
+  { part: P('Teil 2: Das Komma', 'Часть 2: запятая'),
+    q: 'Ich bin froh weil heute Freitag ist. Wo fehlt das Komma?', o: ['vor weil', 'nach weil', 'am Ende'], a: 'vor weil', why: 'Vor weil steht immer ein Komma: Ich bin froh, weil …', ru: 'Перед weil всегда запятая: Ich bin froh, weil …' },
+  { q: 'Welcher Satz ist richtig?', o: ['Ich bleibe im Bett weil ich Fieber habe.', 'Ich bleibe im Bett, weil ich Fieber habe.'], a: 'Ich bleibe im Bett, weil ich Fieber habe.', why: 'Im ersten Satz fehlt das Komma vor weil.', ru: 'В первом предложении нет запятой перед weil.' },
+
+  { part: P('Teil 3: Zwei Verben (müssen, können, möchten)', 'Часть 3: два глагола (müssen, können, möchten)'),
+    q: 'Ich komme nicht, weil ich ___.', o: ['muss arbeiten', 'arbeiten muss'], a: 'arbeiten muss', why: 'muss steht ganz am Ende, arbeiten direkt davor.', ru: 'muss в самом конце, arbeiten перед ним.' },
+  { q: 'Ich rufe an, weil ich heute nicht ___.', o: ['kommen kann', 'kann kommen'], a: 'kommen kann', why: 'kann steht ganz am Ende.', ru: 'kann в самом конце.' },
+  { q: 'Ich lerne Deutsch, weil ich hier ___.', o: ['möchte arbeiten', 'arbeiten möchte'], a: 'arbeiten möchte', why: 'möchte steht ganz am Ende, arbeiten direkt davor.', ru: 'möchte в самом конце, arbeiten перед ним.' },
+  { q: 'Mein Sohn bleibt zu Hause, weil er Hausaufgaben ___.', o: ['machen muss', 'muss machen'], a: 'machen muss', why: 'er muss → muss steht am Ende.', ru: 'er muss → muss в конце.' },
+
+  { part: P('Teil 4: Perfekt', 'Часть 4: Perfekt'),
+    q: 'Ich bin müde, weil ich viel ___.', o: ['habe gearbeitet', 'gearbeitet habe'], a: 'gearbeitet habe', why: 'Im Perfekt steht habe ganz am Ende.', ru: 'В Perfekt habe в самом конце.' },
+  { q: 'Ich komme zu spät, weil ich den Bus ___.', o: ['verpasst habe', 'habe verpasst'], a: 'verpasst habe', why: 'habe steht ganz am Ende.', ru: 'habe в самом конце.' },
+  { q: 'Ich bin glücklich, weil ich die Prüfung ___.', o: ['habe bestanden', 'bestanden habe'], a: 'bestanden habe', why: 'habe steht ganz am Ende.', ru: 'habe в самом конце.' },
+  { q: 'Wir haben keinen Hunger, weil wir schon ___.', o: ['gegessen haben', 'haben gegessen'], a: 'gegessen haben', why: 'wir haben → haben steht ganz am Ende.', ru: 'wir haben → haben в самом конце.' },
+
+  { part: P('Teil 5: Auf „Warum?“ antworten', 'Часть 5: ответ на «Warum?»'),
+    q: '– Warum lernen Sie Deutsch?', o: ['Ich lerne Deutsch, weil ich lebe in Deutschland.', 'Ich lerne Deutsch, weil ich in Deutschland lebe.'], a: 'Ich lerne Deutsch, weil ich in Deutschland lebe.', why: 'Ganzer Satz, Verb am Ende: … in Deutschland lebe.', ru: 'Целое предложение, глагол в конце: … in Deutschland lebe.' },
+  { q: '– Warum gehen Sie zum Jobcenter?', o: ['Ich gehe zum Jobcenter, weil ich einen Termin habe.', 'Ich gehe zum Jobcenter, weil ich habe einen Termin.'], a: 'Ich gehe zum Jobcenter, weil ich einen Termin habe.', why: 'habe steht am Ende.', ru: 'habe в конце.' },
+  { q: '– Warum nehmen Sie einen Regenschirm?', o: ['Ich nehme einen Regenschirm, weil regnet es.', 'Ich nehme einen Regenschirm, weil es regnet.'], a: 'Ich nehme einen Regenschirm, weil es regnet.', why: 'Nach weil: zuerst es, das Verb regnet am Ende.', ru: 'После weil сначала es, глагол regnet в конце.' },
+  { q: '– Warum kommen Sie erst heute?', o: ['Ich komme erst heute, weil ich keinen Termin bekommen habe.', 'Ich komme erst heute, weil ich habe keinen Termin bekommen.'], a: 'Ich komme erst heute, weil ich keinen Termin bekommen habe.', why: 'Perfekt: habe steht ganz am Ende.', ru: 'Perfekt: habe в самом конце.' },
+], (r, n) => { document.getElementById('score-tasks-weil').textContent = `Ergebnis: ${r} von ${n}.`; });
+// Satzbau: pre — главная часть, a — слова части с weil в правильном порядке
+function build(rootId, items, onDone) {
+  const root = document.getElementById(rootId);
+  let answered = 0, right = 0;
+  const mix = (a, seed) => {
+    const r = a.slice(); let x = seed * 9301 + 49297;
+    for (let i = r.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = Math.floor(x / 233280 * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+    return r.join() === a.join() ? r.reverse() : r;
+  };
+  root.innerHTML = items.map((it, i) => `
+    <div class="build" data-i="${i}">
+      <div><span class="de">${it.pre}</span><span class="tr"> · ${it.ru}</span></div>
+      <div class="slot"></div>
+      <div class="chips">${mix(it.a, i + 1).map(w => `<button type="button" class="chip">${w}</button>`).join('')}</div>
+      <button type="button" class="check">Prüfen</button>
+      <div class="fb"></div>
+    </div>`).join('');
+  root.addEventListener('click', e => {
+    const box = e.target.closest('.build'); if (!box || box.dataset.done) return;
+    const chip = e.target.closest('.chip');
+    if (chip) { (chip.parentElement.classList.contains('slot') ? box.querySelector('.chips') : box.querySelector('.slot')).appendChild(chip); return; }
+    if (!e.target.closest('.check')) return;
+    const it = items[box.dataset.i], fb = box.querySelector('.fb');
+    if (box.querySelector('.chips .chip')) { fb.textContent = 'Bitte benutzen Sie alle Wörter.'; return; }
+    const ok = [...box.querySelectorAll('.slot .chip')].map(c => c.textContent).join(' ') === it.a.join(' ');
+    box.dataset.done = 1; answered++; if (ok) right++;
+    box.classList.add(ok ? 'ok' : 'no');
+    box.querySelectorAll('.chip').forEach(c => { c.disabled = true; });
+    box.querySelector('.check').hidden = true;
+    fb.innerHTML = (ok ? '<b class="y">Richtig.</b> ' : '<b class="n">Falsch.</b> Richtig ist: <b>' + it.pre + ' ' + it.a.join(' ') + '.</b> ') + it.why +
+      '<div class="tr">' + it.why_ru + '</div>';
+    if (onDone && answered === items.length) onDone(right, items.length);
+  });
+}
+build('build-weil', [
+  { pre: 'Ich komme heute nicht,', a: ['weil', 'ich', 'krank', 'bin'], ru: 'Я сегодня не приду, потому что болею.', why: 'bin steht ganz am Ende.', why_ru: 'bin в самом конце.' },
+  { pre: 'Ich trinke Kaffee,', a: ['weil', 'ich', 'müde', 'bin'], ru: 'Я пью кофе, потому что устал.', why: 'bin steht ganz am Ende.', why_ru: 'bin в самом конце.' },
+  { pre: 'Ich bleibe zu Hause,', a: ['weil', 'mein Kind', 'krank', 'ist'], ru: 'Я остаюсь дома, потому что ребёнок болеет.', why: 'ist steht ganz am Ende.', why_ru: 'ist в самом конце.' },
+  { pre: 'Ich komme zu spät,', a: ['weil', 'der Bus', 'nicht', 'kommt'], ru: 'Я опаздываю, потому что автобус не приходит.', why: 'kommt steht am Ende, nicht direkt davor.', why_ru: 'kommt в конце, nicht перед ним.' },
+  { pre: 'Wir suchen eine neue Wohnung,', a: ['weil', 'unsere Wohnung', 'zu klein', 'ist'], ru: 'Мы ищем новую квартиру, потому что наша слишком маленькая.', why: 'ist steht ganz am Ende.', why_ru: 'ist в самом конце.' },
+  { pre: 'Ich komme nicht,', a: ['weil', 'ich', 'arbeiten', 'muss'], ru: 'Я не приду, потому что должен работать.', why: 'Zwei Verben: muss ganz am Ende, arbeiten davor.', why_ru: 'Два глагола: muss в самом конце, arbeiten перед ним.' },
+  { pre: 'Ich lerne Deutsch,', a: ['weil', 'ich', 'hier', 'arbeiten', 'möchte'], ru: 'Я учу немецкий, потому что хочу здесь работать.', why: 'möchte ganz am Ende, arbeiten davor.', why_ru: 'möchte в самом конце, arbeiten перед ним.' },
+  { pre: 'Ich bin müde,', a: ['weil', 'ich', 'viel', 'gearbeitet', 'habe'], ru: 'Я устал, потому что много работал.', why: 'Perfekt: habe ganz am Ende.', why_ru: 'Perfekt: habe в самом конце.' },
+], (r, n) => { document.getElementById('score-build-weil').textContent = `Ergebnis: ${r} von ${n}.`; });
+
+quiz('test-weil', [
+  { q: 'Wo steht das Verb nach weil?', o: ['am Anfang', 'auf Position 2', 'am Ende'], a: 'am Ende', why: 'weil schickt das Verb ans Ende.', ru: 'weil отправляет глагол в конец.' },
+  { q: 'Was steht vor weil?', o: ['ein Punkt', 'ein Komma', 'nichts'], a: 'ein Komma', why: 'Vor weil steht immer ein Komma.', ru: 'Перед weil всегда запятая.' },
+  { q: '– Warum sind Sie heute hier? Welche Antwort ist richtig?', o: ['Ich bin hier, weil ich Fieber habe.', 'Ich bin hier, weil ich habe Fieber.'], a: 'Ich bin hier, weil ich Fieber habe.', why: 'Ganzer Satz, Verb am Ende: … Fieber habe.', ru: 'Целое предложение, глагол в конце: … Fieber habe.' },
+  { q: 'Welcher Satz ist richtig?', o: ['Ich habe nicht angerufen weil mein Akku leer ist.', 'Ich habe nicht angerufen, weil mein Akku leer ist.'], a: 'Ich habe nicht angerufen, weil mein Akku leer ist.', why: 'Vor weil fehlt im ersten Satz das Komma.', ru: 'В первом предложении нет запятой перед weil.' },
+], (r, n) => { document.getElementById('score-weil').textContent = `Ergebnis: ${r} von ${n}.`; });
+
+document.querySelectorAll('.askForm').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  f.querySelector('.askNote').textContent = ' Im Prototyp wird die Frage nicht verschickt.';
+}));
+
+function show() {
+  const isLesson = location.hash.startsWith('#lesson');
+  const name = location.hash.split('/')[1] || 'akkusativ';
+  document.getElementById('home').hidden = isLesson;
+  document.getElementById('lesson').hidden = !isLesson;
+  document.querySelectorAll('main[data-lesson]').forEach(m => { m.hidden = m.dataset.lesson !== name; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show(); renderList();
+</script>
