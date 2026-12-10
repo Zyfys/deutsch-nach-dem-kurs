@@ -97,6 +97,9 @@ th { font-weight: normal; color: var(--muted); font-size: 14px; }
 .mist .good { color: var(--ok); }
 
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
+.words .part { grid-column: 1 / -1; }
+.say-in { display: inline-grid; width: 26px; height: 26px; margin-left: 8px; vertical-align: -5px; color: var(--trc); }
+.note { text-align: left; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
 .word div { min-width: 0; }
 .say { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; }
@@ -234,19 +237,19 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       </div>
       <p style="margin-top:14px">Auf die Frage <span class="de">Warum?</span> antworten wir mit einem ganzen Satz:</p>
       <p class="tr">На вопрос Warum? отвечаем целым предложением:</p>
-      <div class="ex"><span>– Warum kommen Sie später?</span><span class="de">– Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">– Почему вы придёте позже? – Я приду позже, потому что мой поезд опаздывает.</span><div class="note">Auf Warum? antworten wir mit einem ganzen Satz. Im Gespräch hört man auch nur „Weil …“, aber wir üben den ganzen Satz.<span class="tr">На Warum? отвечаем целым предложением. В разговоре можно услышать и короткое «Weil …», но мы тренируем полное предложение.</span></div></div>
+      <div class="ex" data-say="Ich komme später, weil mein Zug Verspätung hat."><span>– Warum kommen Sie später?</span><span class="de">– Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">– Почему вы придёте позже? – Я приду позже, потому что мой поезд опаздывает.</span><div class="note">Auf Warum? antworten wir mit einem ganzen Satz. Im Gespräch hört man auch nur „Weil …“, aber wir üben den ganzen Satz.<span class="tr">На Warum? отвечаем целым предложением. В разговоре можно услышать и короткое «Weil …», но мы тренируем полное предложение.</span></div></div>
     </section>
 
     <section>
       <h2>Beispiele aus dem Alltag</h2>
-      <div class="ex"><span class="de">Ich nehme eine Tablette, weil ich Kopfschmerzen habe.</span><span class="tr">Я принимаю таблетку, потому что у меня болит голова.</span><div class="note">Nach weil steht <b>habe</b> am Ende. Kopfschmerzen gibt es nur im Plural: die Kopfschmerzen.<span class="tr">После weil глагол habe в конце. Kopfschmerzen — только во множественном числе: «Ich habe Kopfschmerzen» = у меня болит голова.</span></div></div>
-      <div class="ex"><span class="de">Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">Я приду позже, потому что мой поезд опаздывает.</span><div class="note">mein Zug = er, also <b>hat</b>, und das Verb steht am Ende. Verspätung haben sagt man für Zug, Bus und Flugzeug.<span class="tr">mein Zug = er, поэтому hat, и глагол в конце. Verspätung haben — «опаздывать», так говорят о поезде, автобусе, самолёте.</span></div></div>
-      <div class="ex"><span class="de">Ich gehe zum Jobcenter, weil ich einen Termin habe.</span><span class="tr">Я иду в Jobcenter, потому что у меня назначен приём.</span><div class="note">zum = zu dem. haben + Akkusativ: der Termin → <b>einen</b> Termin. <b>habe</b> steht am Ende.<span class="tr">zum = zu dem. haben → Akkusativ: der Termin → einen Termin. habe в конце.</span></div></div>
-      <div class="ex"><span class="de">Ich bleibe zu Hause, weil mein Kind krank ist.</span><span class="tr">Я остаюсь дома, потому что мой ребёнок болеет.</span><div class="note">zu Hause = wo? nach Hause = wohin? mein Kind = es, also <b>ist</b> am Ende.<span class="tr">zu Hause — где? (дома). nach Hause — куда? (домой). mein Kind = es, поэтому ist, и он в конце.</span></div></div>
-      <div class="ex"><span class="de">Wir suchen eine neue Wohnung, weil unsere Wohnung zu klein ist.</span><span class="tr">Мы ищем новую квартиру, потому что наша слишком маленькая.</span><div class="note">suchen + Akkusativ: die Wohnung bleibt <b>eine</b> Wohnung. zu klein = kleiner, als wir brauchen. <b>ist</b> am Ende.<span class="tr">suchen + Akkusativ: женский род не меняется — eine neue Wohnung. zu klein — слишком маленькая. ist в конце.</span></div></div>
-      <div class="ex"><span class="de">Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist.</span><span class="tr">Я учу немецкий каждый день, потому что скоро экзамен.</span><div class="note">jeden Tag ist Akkusativ: der Tag → jeden Tag. bald = in kurzer Zeit. <b>ist</b> am Ende.<span class="tr">jeden Tag — каждый день, винительный падеж: der Tag → jeden Tag. bald — скоро. ist в конце.</span></div></div>
-      <div class="ex"><span class="de">Ich kaufe heute viel ein, weil morgen Sonntag ist.</span><span class="tr">Сегодня я покупаю много, потому что завтра воскресенье.</span><div class="note">einkaufen ist trennbar: ich kaufe … ein. Am Sonntag sind die Geschäfte in Deutschland meistens geschlossen. <b>ist</b> am Ende.<span class="tr">einkaufen — глагол с отделяемой приставкой: ich kaufe … ein. По воскресеньям магазины в Германии почти всегда закрыты. ist в конце.</span></div></div>
-      <div class="ex"><span class="de">Ich nehme einen Regenschirm, weil es regnet.</span><span class="tr">Я беру зонт, потому что идёт дождь.</span><div class="note">nehmen + Akkusativ: der Regenschirm → <b>einen</b> Regenschirm. Beim Wetter sagt man es: es regnet, es schneit.<span class="tr">nehmen + Akkusativ: der Regenschirm → einen Regenschirm. О погоде говорят с es: es regnet (идёт дождь), es schneit (идёт снег).</span></div></div>
+      <div class="ex" data-say="Ich nehme eine Tablette, weil ich Kopfschmerzen habe."><span class="de">Ich nehme eine Tablette, weil ich Kopfschmerzen habe.</span><span class="tr">Я принимаю таблетку, потому что у меня болит голова.</span><div class="note">Nach weil steht <b>habe</b> am Ende. Kopfschmerzen gibt es nur im Plural: die Kopfschmerzen.<span class="tr">После weil глагол habe в конце. Kopfschmerzen — только во множественном числе: «Ich habe Kopfschmerzen» = у меня болит голова.</span></div></div>
+      <div class="ex" data-say="Ich komme später, weil mein Zug Verspätung hat."><span class="de">Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">Я приду позже, потому что мой поезд опаздывает.</span><div class="note">mein Zug = er, also <b>hat</b>, und das Verb steht am Ende. Verspätung haben sagt man für Zug, Bus und Flugzeug.<span class="tr">mein Zug = er, поэтому hat, и глагол в конце. Verspätung haben — «опаздывать», так говорят о поезде, автобусе, самолёте.</span></div></div>
+      <div class="ex" data-say="Ich gehe zum Jobcenter, weil ich einen Termin habe."><span class="de">Ich gehe zum Jobcenter, weil ich einen Termin habe.</span><span class="tr">Я иду в Jobcenter, потому что у меня назначен приём.</span><div class="note">zum = zu dem. haben + Akkusativ: der Termin → <b>einen</b> Termin. <b>habe</b> steht am Ende.<span class="tr">zum = zu dem. haben → Akkusativ: der Termin → einen Termin. habe в конце.</span></div></div>
+      <div class="ex" data-say="Ich bleibe zu Hause, weil mein Kind krank ist."><span class="de">Ich bleibe zu Hause, weil mein Kind krank ist.</span><span class="tr">Я остаюсь дома, потому что мой ребёнок болеет.</span><div class="note">zu Hause = wo? nach Hause = wohin? mein Kind = es, also <b>ist</b> am Ende.<span class="tr">zu Hause — где? (дома). nach Hause — куда? (домой). mein Kind = es, поэтому ist, и он в конце.</span></div></div>
+      <div class="ex" data-say="Wir suchen eine neue Wohnung, weil unsere Wohnung zu klein ist."><span class="de">Wir suchen eine neue Wohnung, weil unsere Wohnung zu klein ist.</span><span class="tr">Мы ищем новую квартиру, потому что наша слишком маленькая.</span><div class="note">suchen + Akkusativ: die Wohnung bleibt <b>eine</b> Wohnung. zu klein = kleiner, als wir brauchen. <b>ist</b> am Ende.<span class="tr">suchen + Akkusativ: женский род не меняется — eine neue Wohnung. zu klein — слишком маленькая. ist в конце.</span></div></div>
+      <div class="ex" data-say="Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist."><span class="de">Ich lerne jeden Tag Deutsch, weil die Prüfung bald ist.</span><span class="tr">Я учу немецкий каждый день, потому что скоро экзамен.</span><div class="note">jeden Tag ist Akkusativ: der Tag → jeden Tag. bald = in kurzer Zeit. <b>ist</b> am Ende.<span class="tr">jeden Tag — каждый день, винительный падеж: der Tag → jeden Tag. bald — скоро. ist в конце.</span></div></div>
+      <div class="ex" data-say="Ich kaufe heute viel ein, weil morgen Sonntag ist."><span class="de">Ich kaufe heute viel ein, weil morgen Sonntag ist.</span><span class="tr">Сегодня я покупаю много, потому что завтра воскресенье.</span><div class="note">einkaufen ist trennbar: ich kaufe … ein. Am Sonntag sind die Geschäfte in Deutschland meistens geschlossen. <b>ist</b> am Ende.<span class="tr">einkaufen — глагол с отделяемой приставкой: ich kaufe … ein. По воскресеньям магазины в Германии почти всегда закрыты. ist в конце.</span></div></div>
+      <div class="ex" data-say="Ich nehme einen Regenschirm, weil es regnet."><span class="de">Ich nehme einen Regenschirm, weil es regnet.</span><span class="tr">Я беру зонт, потому что идёт дождь.</span><div class="note">nehmen + Akkusativ: der Regenschirm → <b>einen</b> Regenschirm. Beim Wetter sagt man es: es regnet, es schneit.<span class="tr">nehmen + Akkusativ: der Regenschirm → einen Regenschirm. О погоде говорят с es: es regnet (идёт дождь), es schneit (идёт снег).</span></div></div>
     </section>
 
     <section>
@@ -271,19 +274,19 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
     <section>
       <h2>Dialoge</h2>
       <p class="fb" style="margin-bottom:4px">Beim Arzt</p>
-      <div class="ex"><span>– Guten Tag! Warum sind Sie heute hier?</span><span class="tr">– Здравствуйте! Почему вы сегодня здесь?</span><div class="note">Mit Warum? fragt man nach dem Grund. Die Antwort kommt mit weil.<span class="tr">Warum? — вопрос о причине. Отвечаем с weil.</span></div></div>
-      <div class="ex"><span class="de">– Ich bin hier, weil ich seit drei Tagen Fieber habe.</span><span class="tr">– Я здесь, потому что у меня уже три дня температура.</span><div class="note">seit + Dativ: seit drei <b>Tagen</b>. Fieber haben = Temperatur haben. <b>habe</b> am Ende.<span class="tr">seit + Dativ: seit drei Tagen — уже три дня. Fieber haben — иметь температуру. habe в конце.</span></div></div>
-      <div class="ex"><span>– Und warum kommen Sie erst heute?</span><span class="tr">– А почему вы пришли только сегодня?</span><div class="note">erst heute = heute und nicht früher.<span class="tr">erst heute — только сегодня, а не раньше.</span></div></div>
-      <div class="ex"><span class="de">– Ich komme erst heute, weil ich keinen Termin bekommen habe.</span><span class="tr">– Я пришёл только сегодня, потому что не получил запись на приём.</span><div class="note">Perfekt: bekommen <b>habe</b>, habe steht ganz am Ende. der Termin → <b>keinen</b> Termin (Akkusativ).<span class="tr">Perfekt: bekommen habe, habe в самом конце. der Termin → keinen Termin (Akkusativ).</span></div></div>
-      <div class="ex"><span>– Gut. Dann schreibe ich Sie eine Woche krank.</span><span class="tr">– Хорошо. Тогда я выпишу вам больничный на неделю.</span><div class="note">krankschreiben: Der Arzt schreibt Sie krank, dann bekommen Sie eine Krankmeldung für die Arbeit. Nach dann steht das Verb auf Position 2.<span class="tr">krankschreiben — выписать больничный. После dann глагол на 2-м месте: Dann schreibe ich …</span></div></div>
-      <div class="ex"><span class="de">– Danke! Das ist gut, weil ich wirklich nicht arbeiten kann.</span><span class="tr">– Спасибо! Это хорошо, потому что я правда не могу работать.</span><div class="note">Zwei Verben: arbeiten <b>kann</b>. kann steht ganz am Ende.<span class="tr">Два глагола: arbeiten kann. kann в самом конце.</span></div></div>
+      <div class="ex" data-say="Guten Tag! Warum sind Sie heute hier?"><span>– Guten Tag! Warum sind Sie heute hier?</span><span class="tr">– Здравствуйте! Почему вы сегодня здесь?</span><div class="note">Mit Warum? fragt man nach dem Grund. Die Antwort kommt mit weil.<span class="tr">Warum? — вопрос о причине. Отвечаем с weil.</span></div></div>
+      <div class="ex" data-say="Ich bin hier, weil ich seit drei Tagen Fieber habe." data-voice="m"><span class="de">– Ich bin hier, weil ich seit drei Tagen Fieber habe.</span><span class="tr">– Я здесь, потому что у меня уже три дня температура.</span><div class="note">seit + Dativ: seit drei <b>Tagen</b>. Fieber haben = Temperatur haben. <b>habe</b> am Ende.<span class="tr">seit + Dativ: seit drei Tagen — уже три дня. Fieber haben — иметь температуру. habe в конце.</span></div></div>
+      <div class="ex" data-say="Und warum kommen Sie erst heute?"><span>– Und warum kommen Sie erst heute?</span><span class="tr">– А почему вы пришли только сегодня?</span><div class="note">erst heute = heute und nicht früher.<span class="tr">erst heute — только сегодня, а не раньше.</span></div></div>
+      <div class="ex" data-say="Ich komme erst heute, weil ich keinen Termin bekommen habe." data-voice="m"><span class="de">– Ich komme erst heute, weil ich keinen Termin bekommen habe.</span><span class="tr">– Я пришёл только сегодня, потому что не получил запись на приём.</span><div class="note">Perfekt: bekommen <b>habe</b>, habe steht ganz am Ende. der Termin → <b>keinen</b> Termin (Akkusativ).<span class="tr">Perfekt: bekommen habe, habe в самом конце. der Termin → keinen Termin (Akkusativ).</span></div></div>
+      <div class="ex" data-say="Gut. Dann schreibe ich Sie eine Woche krank."><span>– Gut. Dann schreibe ich Sie eine Woche krank.</span><span class="tr">– Хорошо. Тогда я выпишу вам больничный на неделю.</span><div class="note">krankschreiben: Der Arzt schreibt Sie krank, dann bekommen Sie eine Krankmeldung für die Arbeit. Nach dann steht das Verb auf Position 2.<span class="tr">krankschreiben — выписать больничный. После dann глагол на 2-м месте: Dann schreibe ich …</span></div></div>
+      <div class="ex" data-say="Danke! Das ist gut, weil ich wirklich nicht arbeiten kann." data-voice="m"><span class="de">– Danke! Das ist gut, weil ich wirklich nicht arbeiten kann.</span><span class="tr">– Спасибо! Это хорошо, потому что я правда не могу работать.</span><div class="note">Zwei Verben: arbeiten <b>kann</b>. kann steht ganz am Ende.<span class="tr">Два глагола: arbeiten kann. kann в самом конце.</span></div></div>
       <p class="fb" style="margin:18px 0 4px">Bei der Arbeit</p>
-      <div class="ex"><span>– Sie sind heute spät! Was ist passiert?</span><span class="tr">– Вы сегодня поздно! Что случилось?</span><div class="note">Was ist passiert? ist Perfekt von passieren, mit sein.<span class="tr">Was ist passiert? — Что случилось? Perfekt от passieren образуется с sein.</span></div></div>
-      <div class="ex"><span class="de">– Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat.</span><span class="tr">– Извините! Я опоздал, потому что электричка сегодня опаздывает.</span><div class="note">zu spät kommen = nicht pünktlich sein. die S-Bahn = sie, also <b>hat</b> am Ende.<span class="tr">zu spät kommen — опаздывать. die S-Bahn — городская электричка; она = sie, поэтому hat в конце.</span></div></div>
-      <div class="ex"><span>– Okay. Und warum haben Sie nicht angerufen?</span><span class="tr">– Ладно. А почему вы не позвонили?</span><div class="note">anrufen ist trennbar. Im Perfekt: an<b>ge</b>rufen.<span class="tr">anrufen — с отделяемой приставкой. В Perfekt ge встаёт внутрь: angerufen.</span></div></div>
-      <div class="ex"><span class="de">– Ich habe nicht angerufen, weil mein Akku leer ist.</span><span class="tr">– Я не позвонил, потому что у меня сел телефон.</span><div class="note">Der Akku ist leer = das Handy hat keinen Strom. <b>ist</b> am Ende.<span class="tr">Der Akku ist leer — телефон сел. ist в конце.</span></div></div>
-      <div class="ex"><span>– Na gut. Aber nächstes Mal rufen Sie bitte an!</span><span class="tr">– Ну хорошо. Но в следующий раз, пожалуйста, позвоните!</span><div class="note">Imperativ mit Sie: Rufen Sie an! Die Vorsilbe <b>an</b> steht am Ende.<span class="tr">Повелительное наклонение с Sie: Rufen Sie an! Приставка an уходит в конец.</span></div></div>
-      <div class="ex"><span>– Ja, natürlich. Das mache ich.</span><span class="tr">– Да, конечно. Так и сделаю.</span><div class="note">Das steht auf Position 1, das Verb <b>mache</b> auf Position 2.<span class="tr">Das на 1-м месте, глагол mache на 2-м.</span></div></div>
+      <div class="ex" data-say="Sie sind heute spät! Was ist passiert?"><span>– Sie sind heute spät! Was ist passiert?</span><span class="tr">– Вы сегодня поздно! Что случилось?</span><div class="note">Was ist passiert? ist Perfekt von passieren, mit sein.<span class="tr">Was ist passiert? — Что случилось? Perfekt от passieren образуется с sein.</span></div></div>
+      <div class="ex" data-say="Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat." data-voice="m"><span class="de">– Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat.</span><span class="tr">– Извините! Я опоздал, потому что электричка сегодня опаздывает.</span><div class="note">zu spät kommen = nicht pünktlich sein. die S-Bahn = sie, also <b>hat</b> am Ende.<span class="tr">zu spät kommen — опаздывать. die S-Bahn — городская электричка; она = sie, поэтому hat в конце.</span></div></div>
+      <div class="ex" data-say="Okay. Und warum haben Sie nicht angerufen?"><span>– Okay. Und warum haben Sie nicht angerufen?</span><span class="tr">– Ладно. А почему вы не позвонили?</span><div class="note">anrufen ist trennbar. Im Perfekt: an<b>ge</b>rufen.<span class="tr">anrufen — с отделяемой приставкой. В Perfekt ge встаёт внутрь: angerufen.</span></div></div>
+      <div class="ex" data-say="Ich habe nicht angerufen, weil mein Akku leer ist." data-voice="m"><span class="de">– Ich habe nicht angerufen, weil mein Akku leer ist.</span><span class="tr">– Я не позвонил, потому что у меня сел телефон.</span><div class="note">Der Akku ist leer = das Handy hat keinen Strom. <b>ist</b> am Ende.<span class="tr">Der Akku ist leer — телефон сел. ist в конце.</span></div></div>
+      <div class="ex" data-say="Na gut. Aber nächstes Mal rufen Sie bitte an!"><span>– Na gut. Aber nächstes Mal rufen Sie bitte an!</span><span class="tr">– Ну хорошо. Но в следующий раз, пожалуйста, позвоните!</span><div class="note">Imperativ mit Sie: Rufen Sie an! Die Vorsilbe <b>an</b> steht am Ende.<span class="tr">Повелительное наклонение с Sie: Rufen Sie an! Приставка an уходит в конец.</span></div></div>
+      <div class="ex" data-say="Ja, natürlich. Das mache ich." data-voice="m"><span>– Ja, natürlich. Das mache ich.</span><span class="tr">– Да, конечно. Так и сделаю.</span><div class="note">Das steht auf Position 1, das Verb <b>mache</b> auf Position 2.<span class="tr">Das на 1-м месте, глагол mache на 2-м.</span></div></div>
     </section>
 
     <section>
@@ -354,11 +357,11 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
 
     <section>
       <h2>Beispiele</h2>
-      <div class="ex"><span class="de">Ich habe einen Hund.</span><span class="tr">У меня есть собака.</span></div>
-      <div class="ex"><span class="de">Ich brauche einen Termin.</span><span class="tr">Мне нужна запись на приём.</span></div>
-      <div class="ex"><span class="de">Ich suche eine Wohnung.</span><span class="tr">Я ищу квартиру.</span></div>
-      <div class="ex"><span class="de">Er hat ein Auto.</span><span class="tr">У него есть машина.</span></div>
-      <div class="ex"><span class="de">Wir sehen den Bus.</span><span class="tr">Мы видим автобус.</span></div>
+      <div class="ex" data-say="Ich habe einen Hund."><span class="de">Ich habe einen Hund.</span><span class="tr">У меня есть собака.</span></div>
+      <div class="ex" data-say="Ich brauche einen Termin."><span class="de">Ich brauche einen Termin.</span><span class="tr">Мне нужна запись на приём.</span></div>
+      <div class="ex" data-say="Ich suche eine Wohnung."><span class="de">Ich suche eine Wohnung.</span><span class="tr">Я ищу квартиру.</span></div>
+      <div class="ex" data-say="Er hat ein Auto."><span class="de">Er hat ein Auto.</span><span class="tr">У него есть машина.</span></div>
+      <div class="ex" data-say="Wir sehen den Bus."><span class="de">Wir sehen den Bus.</span><span class="tr">Мы видим автобус.</span></div>
     </section>
 
     <section>
@@ -470,7 +473,7 @@ let trSaved = 'off';
 try { trSaved = localStorage.getItem('tr') || 'off'; } catch (_) {}
 setTr(trSaved);
 
-// Wortschatz mit Aussprache (deutsche Browserstimme)
+// Wortschatz
 const WORDS = {
   akkusativ: [
     ['der Hund', 'собака'], ['der Termin', 'запись, приём'], ['die Wohnung', 'квартира'],
@@ -478,28 +481,128 @@ const WORDS = {
     ['brauchen', 'нуждаться'], ['suchen', 'искать'], ['sehen', 'видеть'],
   ],
   weil: [
-    ['weil', 'потому что'], ['der Grund', 'причина'], ['die Tablette', 'таблетка'],
-    ['die Kopfschmerzen', 'головная боль'], ['das Fieber', 'температура'], ['die Verspätung', 'опоздание, задержка'],
-    ['der Termin', 'запись, приём'], ['die Prüfung', 'экзамен'], ['der Regenschirm', 'зонт'],
-    ['der Akku', 'аккумулятор (телефона)'], ['krankschreiben', 'выписать больничный'], ['verpassen', 'пропустить, опоздать на'],
+    ['Nomen', 'существительные', [
+      ['der Grund', 'причина'],
+      ['die Tablette', 'таблетка'],
+      ['die Kopfschmerzen', 'головная боль (только мн. ч.)'],
+      ['das Fieber', 'температура, жар'],
+      ['der Arzt', 'врач'],
+      ['die Ärztin', 'врач (женщина)'],
+      ['die Praxis', 'приёмная врача'],
+      ['die Krankmeldung', 'больничный лист'],
+      ['der Termin', 'запись, приём'],
+      ['das Jobcenter', 'центр занятости'],
+      ['der Zug', 'поезд'],
+      ['die S-Bahn', 'городская электричка'],
+      ['die Verspätung', 'опоздание, задержка'],
+      ['der Bus', 'автобус'],
+      ['die Wohnung', 'квартира'],
+      ['das Kind', 'ребёнок'],
+      ['die Familie', 'семья'],
+      ['die Prüfung', 'экзамен'],
+      ['der Deutschkurs', 'курс немецкого'],
+      ['die Hausaufgaben', 'домашнее задание'],
+      ['der Supermarkt', 'супермаркет'],
+      ['der Sonntag', 'воскресенье'],
+      ['der Freitag', 'пятница'],
+      ['das Wetter', 'погода'],
+      ['der Regenschirm', 'зонт'],
+      ['der Akku', 'аккумулятор (телефона)'],
+      ['das Handy', 'мобильный телефон'],
+      ['die Arbeit', 'работа'],
+      ['der Chef', 'начальник'],
+      ['die Chefin', 'начальница'],
+      ['der Kaffee', 'кофе'],
+      ['der Hunger', 'голод'],
+    ]],
+    ['Verben', 'глаголы', [
+      ['nehmen', 'брать, принимать (таблетку)'],
+      ['bleiben', 'оставаться'],
+      ['suchen', 'искать'],
+      ['lernen', 'учить, учиться'],
+      ['einkaufen', 'делать покупки'],
+      ['regnen', 'идти (о дожде)'],
+      ['anrufen', 'звонить по телефону'],
+      ['krankschreiben', 'выписать больничный'],
+      ['verpassen', 'пропустить, опоздать на'],
+      ['bekommen', 'получать'],
+      ['arbeiten', 'работать'],
+      ['passieren', 'случаться'],
+      ['brauchen', 'нуждаться'],
+      ['müssen', 'быть должным, надо'],
+      ['können', 'мочь, уметь'],
+      ['möchten', 'хотеть (вежливо)'],
+    ]],
+    ['Adjektive und kleine Wörter', 'прилагательные и маленькие слова', [
+      ['weil', 'потому что'],
+      ['warum?', 'почему?'],
+      ['krank', 'больной'],
+      ['müde', 'усталый'],
+      ['klein', 'маленький'],
+      ['leer', 'пустой, разряженный'],
+      ['kaputt', 'сломанный'],
+      ['froh', 'радостный, довольный'],
+      ['glücklich', 'счастливый'],
+      ['spät', 'поздно'],
+      ['später', 'позже'],
+      ['bald', 'скоро'],
+      ['heute', 'сегодня'],
+      ['morgen', 'завтра'],
+      ['gestern', 'вчера'],
+      ['erst', 'только (не раньше)'],
+      ['wirklich', 'действительно, правда'],
+    ]],
+    ['Ausdrücke', 'выражения', [
+      ['zu Hause', 'дома'],
+      ['nach Hause', 'домой'],
+      ['zu spät kommen', 'опаздывать'],
+      ['Verspätung haben', 'опаздывать (о транспорте)'],
+      ['Kopfschmerzen haben', 'у меня болит голова'],
+      ['Fieber haben', 'иметь температуру'],
+      ['einen Termin haben', 'иметь запись на приём'],
+      ['Der Akku ist leer.', 'Телефон сел.'],
+      ['Was ist passiert?', 'Что случилось?'],
+      ['Gute Besserung!', 'Выздоравливайте!'],
+      ['Viel Erfolg!', 'Удачи!'],
+      ['Entschuldigung!', 'Извините!'],
+    ]],
   ],
 };
 const speaker = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4"/></svg>';
-document.querySelectorAll('[data-words]').forEach(box => {
-  box.innerHTML = WORDS[box.dataset.words].map(([de, ru]) => `
+const wordHtml = ([de, ru]) => `
   <div class="word"><button class="say" type="button" data-say="${de}" aria-label="Aussprache: ${de}">${speaker}</button>
-  <div><div class="de">${de}</div><div class="tr">${ru}</div></div></div>`).join('');
+  <div><div class="de">${de}</div><div class="tr">${ru}</div></div></div>`;
+// список слов или группы [заголовок, перевод, слова]
+document.querySelectorAll('[data-words]').forEach(box => {
+  box.innerHTML = WORDS[box.dataset.words].map(it => Array.isArray(it[2])
+    ? `<h3 class="part">${it[0]}<span class="tr"> · ${it[1]}</span></h3>` + it[2].map(wordHtml).join('')
+    : wordHtml(it)).join('');
 });
+
+// Aussprache: готовые mp3 (голоса из видео, tools/site_audio.py) → audio/<slug>.mp3; нет файла — голос браузера
+const slug = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+document.querySelectorAll('.ex[data-say]').forEach(ex => {
+  (ex.querySelector('.de') || ex.firstElementChild).insertAdjacentHTML('beforeend',
+    `<button class="say say-in" type="button" data-say="${ex.dataset.say}" aria-label="Anhören">${speaker}</button>`);
+});
+let playing = null;
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-say]'); if (!b) return;
+  const b = e.target.closest('[data-say]'); if (!b || b.classList.contains('ex')) return;
+  try { speechSynthesis.cancel(); } catch (_) {}
+  if (playing) playing.pause();
+  playing = new Audio('audio/' + slug(b.dataset.say) + '.mp3');
+  playing.play().catch(() => browserSay(b.dataset.say));
+});
+function browserSay(text) {
   try {
-    const u = new SpeechSynthesisUtterance(b.dataset.say);
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE'; u.rate = .85;
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de'));
     if (v) u.voice = v;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (_) {}
-});
+}
 
 // Übung und Kurztest: ein Motor „richtige Antwort wählen“
 function quiz(rootId, items, onDone) {
