@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; }
 
 body:not(.tr-on) .tr { display: none; }
 .tr { color: var(--trc); font-size: .95em; }
-.why { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 6px; vertical-align: 2px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
+.why { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; vertical-align: -4px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
 .why[aria-expanded="true"] { background: var(--trc); color: var(--bg); }
 .note { margin-top: 6px; padding: 8px 12px; background: var(--soft); border-left: 3px solid var(--trc); font-size: 15px; }
 .note .tr { display: block; margin-top: 4px; }
@@ -97,6 +97,38 @@ th { font-weight: normal; color: var(--muted); font-size: 14px; }
 .mist .good { color: var(--ok); }
 
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
+/* полировка: пилюли, мягкие плашки; глагол в конце — зелёный, как в видео */
+.tr-block { display: block; }
+body:not(.tr-on) .tr-block { display: none; }
+.trsw { background: var(--soft); border-radius: 18px; padding: 3px 4px 3px 12px; }
+.trsw button { border-radius: 14px; padding: 4px 12px; }
+.trsw button[aria-pressed="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(60,64,67,.3); }
+.btn-in { border-radius: 18px; padding: 6px 16px; }
+.levels button { border-radius: 18px; }
+.meta .lv { display: inline-block; background: #e6f4ea; color: var(--ok); border-radius: 12px; padding: 1px 10px; margin-right: 6px; font-weight: bold; }
+.video { border-radius: 12px; overflow: hidden; border-color: transparent; }
+.rule { background: var(--soft); border-left: 4px solid var(--ok); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 17px; }
+.rule .de:last-child, td:last-child b { color: var(--ok); }
+table { border-radius: 8px; }
+th { background: var(--soft); }
+.cnt { background: var(--soft); border-radius: 12px; padding: 2px 10px; font-size: 13px; }
+.cnt:empty { display: none; }
+details.sec > summary { padding: 16px 8px; margin: 0 -8px; border-radius: 8px; }
+details.sec > summary:hover { background: var(--soft); }
+details.sec > summary:hover h2 { text-decoration: none; }
+.ex { padding-block: 12px; }
+.opts button, .chip { border-radius: 18px; padding: 7px 16px; }
+.opts button.right { background: #e6f4ea; }
+.opts button.wrong { background: #fce8e6; }
+.slot { background: var(--soft); border: 0; border-radius: 10px; padding: 8px 10px; }
+.build.ok .slot { background: #e6f4ea; } .build.no .slot { background: #fce8e6; }
+.check { border-radius: 18px; }
+.word { padding-block: 10px; }
+.note { border-radius: 0 8px 8px 0; }
+.mist { padding-block: 12px; }
+textarea { border-radius: 10px; }
+.send { border-radius: 18px; }
+
 /* разделы урока — раскрывающиеся строки, как вопросы в FAQ */
 .secs { display: grid; }
 details.sec { border-top: 1px solid var(--line); }
@@ -106,14 +138,15 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 0 6px 4px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
 details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-details.sec > summary { padding: 16px 0; }
-details.sec > summary h2 { margin: 0; }
+details.sec > summary { padding: 16px 8px; }
+details.sec > summary h2 { margin: 0; font-size: 20px; font-weight: normal; }
 details.sec > summary:hover h2 { text-decoration: underline; }
 .cnt { color: var(--muted); font-size: 14px; white-space: nowrap; }
 details.sub { border-top: 1px solid var(--line); }
 details.sub > summary { padding: 12px 0; font-weight: bold; }
 details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
-.say-in { display: inline-grid; width: 26px; height: 26px; margin-left: 8px; vertical-align: -5px; color: var(--trc); }
+.say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -4px; color: var(--trc); border: 1.5px solid var(--trc); }
+.say.say-in svg { width: 13px; height: 13px; }
 .note { text-align: left; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
 .word div { min-width: 0; }
@@ -154,6 +187,7 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
 .back { font-size: 14px; }
 
 @media (max-width: 520px) {
+  .btn-in { display: none; }
   .list li { grid-template-columns: 1fr auto; }
   .list .d { grid-column: 1 / -1; }
   .lesson h1 { font-size: 25px; }
@@ -173,7 +207,7 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
   </div>
 
   <main class="home">
-    <h1 class="logo">Deutsch nach dem Kurs<small>Jede Stunde aus dem Integrationskurs: erklärt und zum Üben<span class="tr" style="display:block">Каждый урок интеграционного курса: с объяснением и упражнениями</span></small></h1>
+    <h1 class="logo">Deutsch nach dem Kurs<small>Jede Stunde aus dem Integrationskurs: erklärt und zum Üben<span class="tr tr-block">Каждый урок интеграционного курса: с объяснением и упражнениями</span></small></h1>
 
     <label class="search" for="q">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9aa0a6" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
@@ -225,7 +259,7 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
   <main class="lesson" data-lesson="weil">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px">A2.1 · Grammatik · Integrationskurs, 08.12.</div>
+      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 08.12.</div>
       <h1>weil: einen Grund nennen</h1>
     </div>
 
@@ -348,7 +382,7 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
   <main class="lesson" data-lesson="akkusativ">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px">A1 · Grammatik · Beispiellektion</div>
+      <div class="meta" style="margin-top:14px"><span class="lv">A1</span>Grammatik</div>
       <h1>Akkusativ: wen? was?</h1>
     </div>
 
