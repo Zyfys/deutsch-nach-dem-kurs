@@ -1,6 +1,9 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Jede Stunde aus dem Integrationskurs: erklärt und zum Üben.">
 <title>Deutsch nach dem Kurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: как у Google — белый лист, одна центральная колонка, чёрный текст, синие ссылки.
@@ -15,7 +18,7 @@
   --ok: #188038;
   --bad: #c5221f;
   --trc: #1a73e8;
-  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font: "Inter", Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -28,13 +31,13 @@ body {
   padding-block: 0;
 }
 a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { color: var(--fg); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 body:not(.tr-on) .tr { display: none; }
 .tr { color: var(--trc); font-size: .95em; }
-.why { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; vertical-align: -4px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
+.why { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
 .why[aria-expanded="true"] { background: var(--trc); color: var(--bg); }
 .note { margin-top: 6px; padding: 8px 12px; background: var(--soft); border-left: 3px solid var(--trc); font-size: 15px; }
 .note .tr { display: block; margin-top: 4px; }
@@ -48,8 +51,8 @@ body:not(.tr-on) .tr { display: none; }
 
 /* ---------- Startseite ---------- */
 .home { max-width: 640px; margin: 0 auto; padding-top: 9vh; display: grid; gap: 28px; }
-.logo { text-align: center; font-size: clamp(36px, 9vw, 60px); letter-spacing: -1.5px; text-wrap: balance; font-weight: normal; margin: 0; line-height: 1; }
-.logo small { display: block; font-size: 15px; letter-spacing: 0; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+.logo { text-align: center; font-size: clamp(34px, 8.5vw, 56px); letter-spacing: -2px; text-wrap: balance; font-weight: 700; margin: 0; line-height: 1; }
+.logo small { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 10px; line-height: 1.4; }
 .search { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 24px; padding: 0 18px; height: 48px; }
 .search:hover, .search:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
 .search svg { flex: none; }
@@ -74,13 +77,13 @@ footer a { color: var(--muted); }
 
 /* ---------- Lektion ---------- */
 .lesson-top { display: flex; align-items: center; gap: 12px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); flex-wrap: wrap; }
-.lesson-top .mini { font-size: 20px; color: var(--fg); letter-spacing: -.5px; }
+.lesson-top .mini { font-size: 18px; font-weight: 700; color: var(--fg); letter-spacing: -.5px; }
 .lesson-top .search { height: 40px; flex: 1 1 240px; max-width: 480px; }
 .lesson-top .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: 14px; }
 
 .lesson { max-width: 680px; margin: 0 auto; padding-top: 24px; display: grid; gap: 36px; }
 .meta { font-size: 14px; color: var(--muted); }
-.lesson h1 { font-size: 30px; font-weight: normal; margin: 4px 0 0; line-height: 1.25; text-wrap: balance; }
+.lesson h1 { font-size: 30px; font-weight: 700; letter-spacing: -.6px; margin: 4px 0 0; line-height: 1.25; text-wrap: balance; }
 .video { aspect-ratio: 16 / 9; max-width: 100%; background: var(--soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; }
 section h2 { font-size: 20px; font-weight: normal; margin: 0 0 10px; }
 section p { margin: 0 0 10px; }
@@ -113,9 +116,7 @@ table { border-radius: 8px; }
 th { background: var(--soft); }
 .cnt { background: var(--soft); border-radius: 12px; padding: 2px 10px; font-size: 13px; }
 .cnt:empty { display: none; }
-details.sec > summary { padding: 16px 8px; margin: 0 -8px; border-radius: 8px; }
-details.sec > summary:hover { background: var(--soft); }
-details.sec > summary:hover h2 { text-decoration: none; }
+details > summary:hover::after { border-color: var(--fg); }
 .ex { padding-block: 12px; }
 .opts button, .chip { border-radius: 18px; padding: 7px 16px; }
 .opts button.right { background: #e6f4ea; }
@@ -136,16 +137,16 @@ details.sec:last-child { border-bottom: 1px solid var(--line); }
 details.sec[open] { padding-bottom: 20px; }
 details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
 details > summary::-webkit-details-marker { display: none; }
-details > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: 0 6px 4px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+details > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px 4px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
 details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-details.sec > summary { padding: 16px 8px; }
-details.sec > summary h2 { margin: 0; font-size: 20px; font-weight: normal; }
-details.sec > summary:hover h2 { text-decoration: underline; }
+details.sec > summary { padding: 18px 0; }
+details.sec > summary h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.2px; }
+details.sec > summary h2 .tr { font-weight: 400; }
 .cnt { color: var(--muted); font-size: 14px; white-space: nowrap; }
 details.sub { border-top: 1px solid var(--line); }
 details.sub > summary { padding: 12px 0; font-weight: bold; }
 details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
-.say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -4px; color: var(--trc); border: 1.5px solid var(--trc); }
+.say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; color: var(--trc); border: 1.5px solid var(--trc); }
 .say.say-in svg { width: 13px; height: 13px; }
 .note { text-align: left; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
