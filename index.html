@@ -149,6 +149,7 @@ details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
 .say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; color: var(--trc); border: 1.5px solid var(--trc); }
 .say.say-in svg { width: 13px; height: 13px; }
 .note { text-align: left; }
+.dat { color: #1a73e8; } .akk { color: #e8710a; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
 .word div { min-width: 0; }
 .say { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; }
@@ -256,6 +257,139 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       <button class="btn-in" type="button" onclick="this.textContent='Kommt bald'">Anmelden</button>
     </div>
   </div>
+
+  <main class="lesson" data-lesson="wo-wohin">
+    <div>
+      <a class="back" href="#home">← Alle Lektionen</a>
+      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 11.12.</div>
+      <h1>Wo? oder Wohin? Dativ oder Akkusativ</h1>
+    </div>
+
+    <div class="video">Das Video zur Lektion kommt bald auf YouTube.</div>
+
+    <div class="secs">
+    <details class="sec" open>
+      <summary><h2>Erklärung<span class="tr"> · объяснение</span></h2><span class="cnt"></span></summary>
+      <p>Mit <b class="dat">Wo?</b> fragen wir nach dem Ort: Etwas ist schon da und bewegt sich nicht. Mit <b class="akk">Wohin?</b> fragen wir nach der Richtung: Etwas bewegt sich.</p>
+      <p class="tr">Wo? — где? Предмет уже на месте и не движется. Wohin? — куда? Предмет движется: его кладут, ставят, вешают.</p>
+      <div class="rule"><b class="dat">Wo?</b> → Dativ: Das Buch liegt auf <b class="dat">dem</b> Tisch.<br><b class="akk">Wohin?</b> → Akkusativ: Ich lege das Buch auf <b class="akk">den</b> Tisch.</div>
+      <p class="tr" style="margin-top:-4px">Книга лежит на столе. Я кладу книгу на стол.</p>
+      <p>Für Wo? und Wohin? gibt es Verben-Paare:</p>
+      <p class="tr">Для «где» и «куда» в немецком есть пары глаголов:</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th><b class="dat">Wo?</b> · Dativ</th><th><b class="akk">Wohin?</b> · Akkusativ</th></tr></thead>
+          <tbody>
+            <tr><td><b>liegen</b>: Das Handy liegt auf <b class="dat">dem</b> Sofa.</td><td><b>legen</b>: Ich lege das Handy auf <b class="akk">das</b> Sofa.</td></tr>
+            <tr><td><b>stehen</b>: Die Flasche steht <b class="dat">im</b> Kühlschrank.</td><td><b>stellen</b>: Ich stelle die Flasche in <b class="akk">den</b> Kühlschrank.</td></tr>
+            <tr><td><b>hängen</b>: Das Bild hängt an <b class="dat">der</b> Wand.</td><td><b>hängen</b>: Ich hänge das Bild an <b class="akk">die</b> Wand.</td></tr>
+            <tr><td><b>stecken</b>: Der Schlüssel steckt in <b class="dat">der</b> Tasche.</td><td><b>stecken</b>: Ich stecke den Schlüssel in <b class="akk">die</b> Tasche.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">Diese Präpositionen haben Dativ oder Akkusativ: <span class="de">in, an, auf, über, unter, vor, hinter, neben, zwischen</span>.</p>
+      <p class="tr">Эти предлоги бывают и с Dativ, и с Akkusativ: in (в), an (у, на стене), auf (на), über (над), unter (под), vor (перед), hinter (за), neben (рядом), zwischen (между).</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th></th><th><b class="dat">Wo?</b> · Dativ</th><th><b class="akk">Wohin?</b> · Akkusativ</th></tr></thead>
+          <tbody>
+            <tr><td>der Tisch</td><td>auf <b class="dat">dem</b> Tisch</td><td>auf <b class="akk">den</b> Tisch</td></tr>
+            <tr><td>die Wand</td><td>an <b class="dat">der</b> Wand</td><td>an <b class="akk">die</b> Wand</td></tr>
+            <tr><td>das Sofa</td><td>auf <b class="dat">dem</b> Sofa</td><td>auf <b class="akk">das</b> Sofa</td></tr>
+            <tr><td>die Kartons</td><td>zwischen <b class="dat">den</b> Kartons</td><td>zwischen <b class="akk">die</b> Kartons</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">Kurzformen: in dem = <b class="dat">im</b>, an dem = <b class="dat">am</b>, in das = <b class="akk">ins</b>, an das = <b class="akk">ans</b>.</p>
+      <p class="tr">Слитные формы: in dem = im, an dem = am, in das = ins, an das = ans.</p>
+      <div class="ex" data-say="Ich bin im Zimmer."><span>– Wo bist du?</span><span class="de">– Ich bin im Zimmer.</span><span class="tr">– Где ты? – Я в комнате.</span><div class="note">Wo? → Dativ: in dem Zimmer = im Zimmer. Aber: Ich gehe ins Zimmer (Wohin? → in das).<span class="tr">Где? → Dativ: im Zimmer. Но «иду в комнату» — ins Zimmer (куда? → in das).</span></div></div>
+    </details>
+    <details class="sec">
+      <summary><h2>Beispiele aus dem Alltag<span class="tr"> · примеры из жизни</span></h2><span class="cnt"></span></summary>
+      <div class="ex" data-say="Der Schlüssel liegt auf dem Tisch."><span class="de">Der Schlüssel liegt auf dem Tisch.</span><span class="tr">Ключ лежит на столе.</span><div class="note">Wo? → Dativ: der Tisch → auf <b>dem</b> Tisch.<span class="tr">Где? → Dativ: der Tisch → auf dem Tisch.</span></div></div>
+      <div class="ex" data-say="Ich lege den Schlüssel in die Schublade."><span class="de">Ich lege den Schlüssel in die Schublade.</span><span class="tr">Я кладу ключ в ящик.</span><div class="note">Wohin? → Akkusativ: die Schublade → in <b>die</b> Schublade.<span class="tr">Куда? → Akkusativ: die Schublade → in die Schublade.</span></div></div>
+      <div class="ex" data-say="Die Milch steht im Kühlschrank."><span class="de">Die Milch steht im Kühlschrank.</span><span class="tr">Молоко стоит в холодильнике.</span><div class="note">im = in dem. Wo? → Dativ.<span class="tr">im = in dem. Где? → Dativ.</span></div></div>
+      <div class="ex" data-say="Ich stelle die Milch in den Kühlschrank."><span class="de">Ich stelle die Milch in den Kühlschrank.</span><span class="tr">Я ставлю молоко в холодильник.</span><div class="note">Wohin? → Akkusativ: der Kühlschrank → in <b>den</b> Kühlschrank.<span class="tr">Куда? → Akkusativ: der Kühlschrank → in den Kühlschrank.</span></div></div>
+      <div class="ex" data-say="Die Jacke hängt an der Garderobe."><span class="de">Die Jacke hängt an der Garderobe.</span><span class="tr">Куртка висит на вешалке.</span><div class="note">Wo? → Dativ: die Garderobe → an <b>der</b> Garderobe.<span class="tr">Где? → Dativ: die Garderobe → an der Garderobe.</span></div></div>
+      <div class="ex" data-say="Ich hänge die Jacke an die Garderobe."><span class="de">Ich hänge die Jacke an die Garderobe.</span><span class="tr">Я вешаю куртку на вешалку.</span><div class="note">Wohin? → Akkusativ: die bleibt die. Das Verb hängen ist gleich!<span class="tr">Куда? → Akkusativ: die остаётся die. Глагол hängen тот же!</span></div></div>
+      <div class="ex" data-say="Das Fahrrad steht vor dem Haus."><span class="de">Das Fahrrad steht vor dem Haus.</span><span class="tr">Велосипед стоит перед домом.</span><div class="note">vor + Dativ (Wo?): das Haus → vor <b>dem</b> Haus.<span class="tr">vor + Dativ (где?): das Haus → vor dem Haus.</span></div></div>
+      <div class="ex" data-say="Ich stelle das Fahrrad hinter das Haus."><span class="de">Ich stelle das Fahrrad hinter das Haus.</span><span class="tr">Я ставлю велосипед за дом.</span><div class="note">hinter + Akkusativ (Wohin?): das Haus → hinter <b>das</b> Haus.<span class="tr">hinter + Akkusativ (куда?): das Haus → hinter das Haus.</span></div></div>
+    </details>
+    <details class="sec">
+      <summary><h2>Typische Fehler<span class="tr"> · типичные ошибки</span></h2><span class="cnt"></span></summary>
+      <div class="mist">
+        <span><s>Ich lege das Buch auf dem Tisch.</s> → <span class="good">Ich lege das Buch auf den Tisch.</span></span>
+        <span class="fb">Bewegung → Wohin? → Akkusativ.</span>
+        <span class="tr">Есть движение → куда? → Akkusativ.</span>
+      </div>
+      <div class="mist">
+        <span><s>Das Bild hängt an die Wand.</s> → <span class="good">Das Bild hängt an der Wand.</span></span>
+        <span class="fb">Keine Bewegung → Wo? → Dativ.</span>
+        <span class="tr">Движения нет → где? → Dativ.</span>
+      </div>
+      <div class="mist">
+        <span><s>Die Flasche stellt auf dem Tisch.</s> → <span class="good">Die Flasche steht auf dem Tisch.</span></span>
+        <span class="fb">stehen (Wo?) und stellen (Wohin?) sind zwei Verben: Die Flasche steht. Ich stelle die Flasche.</span>
+        <span class="tr">stehen (где?) и stellen (куда?) — разные глаголы: бутылка стоит, я ставлю бутылку.</span>
+      </div>
+      <div class="mist">
+        <span><s>Ich gehe in Zimmer.</s> → <span class="good">Ich gehe ins Zimmer.</span></span>
+        <span class="fb">Den Artikel nicht vergessen: in das = ins.</span>
+        <span class="tr">Не забываем артикль: in das = ins.</span>
+      </div>
+    </details>
+    <details class="sec">
+      <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
+      <p class="fb" style="margin-bottom:4px">Der Umzug</p>
+      <div class="ex" data-say="Wohin stellen wir das Sofa?"><span>– Wohin stellen wir das Sofa?</span><span class="tr">– Куда поставим диван?</span><div class="note">Wohin? + stellen → Akkusativ.<span class="tr">Куда? + stellen → Akkusativ.</span></div></div>
+      <div class="ex" data-say="Wir stellen das Sofa an die Wand." data-voice="m"><span class="de">– Wir stellen das Sofa an die Wand.</span><span class="tr">– Поставим диван к стене.</span><div class="note">die Wand → an <b>die</b> Wand (Akkusativ).<span class="tr">die Wand → an die Wand (Akkusativ).</span></div></div>
+      <div class="ex" data-say="Und das Bild?"><span>– Und das Bild?</span><span class="tr">– А картину?</span><div class="note">Kurze Frage: Man versteht sie aus dem Gespräch.<span class="tr">Короткий вопрос, понятно из разговора.</span></div></div>
+      <div class="ex" data-say="Das Bild hängen wir über das Sofa." data-voice="m"><span class="de">– Das Bild hängen wir über das Sofa.</span><span class="tr">– Картину повесим над диваном.</span><div class="note">Wohin? → über <b>das</b> Sofa. Das Objekt steht hier auf Position 1, das Verb auf Position 2.<span class="tr">Куда? → über das Sofa. Здесь дополнение на 1-м месте, глагол на 2-м.</span></div></div>
+      <div class="ex" data-say="Wo sind meine Schlüssel?"><span>– Wo sind meine Schlüssel?</span><span class="tr">– Где мои ключи?</span><div class="note">Wo? → Antwort mit Dativ.<span class="tr">Где? → ответ с Dativ.</span></div></div>
+      <div class="ex" data-say="Sie liegen auf dem Tisch, neben dem Handy." data-voice="m"><span class="de">– Sie liegen auf dem Tisch, neben dem Handy.</span><span class="tr">– Они лежат на столе, рядом с телефоном.</span><div class="note">Zweimal Dativ: auf <b>dem</b> Tisch, neben <b>dem</b> Handy.<span class="tr">Два раза Dativ: auf dem Tisch, neben dem Handy.</span></div></div>
+      <p class="fb" style="margin:18px 0 4px">Wo ist mein Handy?</p>
+      <div class="ex" data-say="Wo ist mein Handy?"><span>– Wo ist mein Handy?</span><span class="tr">– Где мой телефон?</span><div class="note">Die typische Frage zu Hause.<span class="tr">Типичный вопрос дома.</span></div></div>
+      <div class="ex" data-say="Liegt es nicht auf dem Sofa?" data-voice="m"><span class="de">– Liegt es nicht auf dem Sofa?</span><span class="tr">– Он не на диване?</span><div class="note">das Handy = es. auf <b>dem</b> Sofa (Wo? → Dativ).<span class="tr">das Handy = es. auf dem Sofa (где? → Dativ).</span></div></div>
+      <div class="ex" data-say="Nein, da ist es nicht."><span>– Nein, da ist es nicht.</span><span class="tr">– Нет, там его нет.</span><div class="note">da = dort.<span class="tr">da — там.</span></div></div>
+      <div class="ex" data-say="Vielleicht steckt es in deiner Jacke." data-voice="m"><span class="de">– Vielleicht steckt es in deiner Jacke.</span><span class="tr">– Может, он у тебя в куртке.</span><div class="note">stecken: in etwas drin sein. die Jacke → in deiner Jacke (Dativ).<span class="tr">stecken — находиться внутри. die Jacke → in deiner Jacke (Dativ).</span></div></div>
+      <div class="ex" data-say="Und wo hängt meine Jacke?"><span>– Und wo hängt meine Jacke?</span><span class="tr">– А где висит моя куртка?</span><div class="note">Wo? + hängen → Dativ.<span class="tr">Где? + hängen → Dativ.</span></div></div>
+      <div class="ex" data-say="An der Garderobe, neben der Tür." data-voice="m"><span class="de">– An der Garderobe, neben der Tür.</span><span class="tr">– На вешалке, рядом с дверью.</span><div class="note">Zweimal Dativ (feminin): an <b>der</b> Garderobe, neben <b>der</b> Tür.<span class="tr">Два раза Dativ (женский род): an der Garderobe, neben der Tür.</span></div></div>
+    </details>
+    <details class="sec">
+      <summary><h2>Wortschatz<span class="tr"> · слова</span></h2><span class="cnt"></span></summary>
+      <div class="words" data-words="wo-wohin"></div>
+    </details>
+    <details class="sec">
+      <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
+      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
+      <div id="tasks-wo-wohin"></div>
+      <p class="score" id="score-tasks-wo-wohin"></p>
+    </details>
+    <details class="sec">
+      <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
+      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr" style="margin-top:0">Соберите предложение: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <div id="build-wo-wohin"></div>
+      <p class="score" id="score-build-wo-wohin"></p>
+    </details>
+    <details class="sec">
+      <summary><h2>Kurztest<span class="tr"> · короткий тест</span></h2><span class="cnt"></span></summary>
+      <div id="test-wo-wohin"></div>
+      <p class="score" id="score-wo-wohin"></p>
+    </details>
+    <details class="sec">
+      <summary><h2>Fragen zur Lektion<span class="tr"> · вопросы к уроку</span></h2><span class="cnt"></span></summary>
+      <p class="fb">Noch keine Fragen. Was ist in dieser Lektion unklar?</p>
+      <form class="askForm">
+        <label for="ask-wo-wohin" class="fb">Ihre Frage</label>
+        <textarea id="ask-wo-wohin" placeholder="Zum Beispiel: Warum „an der Wand“ und nicht „an die Wand“?"></textarea>
+        <button class="send" type="submit">Senden</button>
+        <span class="fb askNote"></span>
+      </form>
+    </details>
+    </div>
+  </main>
 
   <main class="lesson" data-lesson="perfekt-haben">
     <div>
@@ -604,6 +738,7 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
 
 <script>
 const LESSONS = [
+  { d: '11.12', t: 'Wo? Wohin?', s: 'Das Buch liegt auf dem Tisch.', lv: 'A2', open: 'wo-wohin' },
   { d: '08.12', t: 'Perfekt mit haben', s: 'Ich habe meine Hausaufgaben gemacht.', lv: 'A2', open: 'perfekt-haben' },
   { d: '08.12', t: 'weil', s: 'Ich komme heute nicht, weil ich krank bin.', lv: 'A2', open: 'weil' },
   { d: '06.12', t: 'Akkusativ', s: 'wen? was?', lv: 'A1', open: 'akkusativ' },
@@ -668,6 +803,64 @@ const WORDS = {
     ['der Hund', 'собака'], ['der Termin', 'запись, приём'], ['die Wohnung', 'квартира'],
     ['das Auto', 'машина'], ['der Bus', 'автобус'], ['haben', 'иметь'],
     ['brauchen', 'нуждаться'], ['suchen', 'искать'], ['sehen', 'видеть'],
+  ],
+  'wo-wohin': [
+    ['Verben: Wo? und Wohin?', 'глаголы: где? и куда?', [
+      ['liegen', 'лежать (Wo?)'],
+      ['legen', 'класть (Wohin?)'],
+      ['stehen', 'стоять (Wo?)'],
+      ['stellen', 'ставить (Wohin?)'],
+      ['hängen', 'висеть / вешать'],
+      ['stecken', 'находиться внутри / засовывать'],
+      ['sitzen', 'сидеть (Wo?)'],
+      ['sich setzen', 'садиться (Wohin?)'],
+    ]],
+    ['Präpositionen', 'предлоги', [
+      ['in', 'в'],
+      ['an', 'у, на (на стене)'],
+      ['auf', 'на (сверху)'],
+      ['über', 'над'],
+      ['unter', 'под'],
+      ['vor', 'перед'],
+      ['hinter', 'за, позади'],
+      ['neben', 'рядом с'],
+      ['zwischen', 'между'],
+    ]],
+    ['Möbel und Dinge', 'мебель и вещи', [
+      ['der Tisch', 'стол'],
+      ['der Stuhl', 'стул'],
+      ['das Sofa', 'диван'],
+      ['der Schrank', 'шкаф'],
+      ['das Regal', 'полка, стеллаж'],
+      ['das Bett', 'кровать'],
+      ['die Lampe', 'лампа'],
+      ['das Bild', 'картина'],
+      ['die Wand', 'стена'],
+      ['die Tür', 'дверь'],
+      ['das Fenster', 'окно'],
+      ['der Kühlschrank', 'холодильник'],
+      ['die Schublade', 'ящик (стола)'],
+      ['die Garderobe', 'вешалка, прихожая'],
+      ['der Teppich', 'ковёр'],
+      ['der Karton', 'коробка'],
+      ['die Tasche', 'сумка'],
+      ['der Schlüssel', 'ключ'],
+      ['das Handy', 'телефон'],
+      ['die Flasche', 'бутылка'],
+      ['die Jacke', 'куртка'],
+      ['das Fahrrad', 'велосипед'],
+      ['das Haus', 'дом'],
+      ['das Zimmer', 'комната'],
+      ['die Küche', 'кухня'],
+      ['der Umzug', 'переезд'],
+    ]],
+    ['Ausdrücke', 'выражения', [
+      ['Wo ist …?', 'Где …?'],
+      ['Wohin kommt das?', 'Куда это поставить?'],
+      ['Ich ziehe um.', 'Я переезжаю.'],
+      ['Leg es bitte auf den Tisch!', 'Положи, пожалуйста, на стол!'],
+      ['Stell es bitte in die Küche!', 'Поставь, пожалуйста, на кухню!'],
+    ]],
   ],
   'perfekt-haben': [
     ['Verben: Infinitiv, Partizip', 'глаголы: инфинитив, Partizip', [
@@ -1123,6 +1316,136 @@ quiz('test-perfekt-haben', [
   {"q": "Welche Form ist richtig?", "o": ["getelefoniert", "telefoniert"], "a": "telefoniert", "why": "Verben auf -ieren: ohne ge.", "ru": "Глаголы на -ieren: без ge."},
   {"q": "Anna ___ eine Tablette genommen.", "o": ["hat", "habe", "haben"], "a": "hat", "why": "Anna = sie → hat.", "ru": "Anna = sie → hat."}
 ], (r, n) => { document.getElementById('score-perfekt-haben').textContent = `Ergebnis: ${r} von ${n}.`; });
+
+quiz('tasks-wo-wohin', [
+  { part: P('Teil 1: Wo oder Wohin?', 'Часть 1: где или куда?'), "q": "___ liegt das Handy?", "o": ["Wo", "Wohin"], "a": "Wo", "why": "liegen = keine Bewegung → Wo?", "ru": "liegen — нет движения → где?"},
+  {"q": "___ stellst du die Milch?", "o": ["Wo", "Wohin"], "a": "Wohin", "why": "stellen = Bewegung → Wohin?", "ru": "stellen — движение → куда?"},
+  {"q": "___ hängt die Jacke?", "o": ["Wo", "Wohin"], "a": "Wo", "why": "Die Jacke hängt schon da → Wo?", "ru": "Куртка уже висит → где?"},
+  {"q": "___ legst du den Schlüssel?", "o": ["Wohin", "Wo"], "a": "Wohin", "why": "legen = Bewegung → Wohin?", "ru": "legen — движение → куда?"},
+  {"q": "___ steht das Fahrrad?", "o": ["Wohin", "Wo"], "a": "Wo", "why": "stehen = keine Bewegung → Wo?", "ru": "stehen — нет движения → где?"},
+  { part: P('Teil 2: Welches Verb?', 'Часть 2: какой глагол?'), "q": "Das Buch ___ auf dem Tisch.", "o": ["liegt", "legt"], "a": "liegt", "why": "auf dem Tisch = Dativ → liegen.", "ru": "auf dem Tisch — Dativ → liegen."},
+  {"q": "Ich ___ das Buch auf den Tisch.", "o": ["liege", "lege"], "a": "lege", "why": "auf den Tisch = Akkusativ → legen.", "ru": "auf den Tisch — Akkusativ → legen."},
+  {"q": "Die Flasche ___ im Kühlschrank.", "o": ["steht", "stellt"], "a": "steht", "why": "im = in dem, Dativ → stehen.", "ru": "im = in dem, Dativ → stehen."},
+  {"q": "Ich ___ die Flasche in den Kühlschrank.", "o": ["stehe", "stelle"], "a": "stelle", "why": "in den = Akkusativ → stellen.", "ru": "in den — Akkusativ → stellen."},
+  {"q": "Wir ___ das Sofa an die Wand.", "o": ["stellen", "stehen"], "a": "stellen", "why": "an die Wand = Akkusativ → stellen.", "ru": "an die Wand — Akkusativ → stellen."},
+  { part: P('Teil 3: Dativ (Wo?)', 'Часть 3: Dativ (где?)'), "q": "Das Handy liegt auf ___ Sofa.", "o": ["dem", "das"], "a": "dem", "why": "Wo? → Dativ: das Sofa → dem Sofa.", "ru": "Где? → Dativ: das Sofa → dem Sofa."},
+  {"q": "Die Jacke hängt an ___ Tür.", "o": ["die", "der"], "a": "der", "why": "Wo? → Dativ: die Tür → der Tür.", "ru": "Где? → Dativ: die Tür → der Tür."},
+  {"q": "Der Ball liegt unter ___ Tisch.", "o": ["dem", "den"], "a": "dem", "why": "Wo? → Dativ: der Tisch → dem Tisch.", "ru": "Где? → Dativ: der Tisch → dem Tisch."},
+  {"q": "Der Karton steht zwischen ___ Stühlen.", "o": ["die", "den"], "a": "den", "why": "Wo? → Dativ Plural: den Stühlen.", "ru": "Где? → Dativ мн. ч.: den Stühlen."},
+  { part: P('Teil 4: Akkusativ (Wohin?)', 'Часть 4: Akkusativ (куда?)'), "q": "Ich lege das Handy auf ___ Sofa.", "o": ["das", "dem"], "a": "das", "why": "Wohin? → Akkusativ: das Sofa bleibt das.", "ru": "Куда? → Akkusativ: das остаётся das."},
+  {"q": "Ich hänge die Jacke an ___ Tür.", "o": ["der", "die"], "a": "die", "why": "Wohin? → Akkusativ: die Tür bleibt die.", "ru": "Куда? → Akkusativ: die остаётся die."},
+  {"q": "Ich stelle den Stuhl neben ___ Tisch.", "o": ["den", "dem"], "a": "den", "why": "Wohin? → Akkusativ: der Tisch → den Tisch.", "ru": "Куда? → Akkusativ: der Tisch → den Tisch."},
+  {"q": "Wir stellen die Kartons in ___ Küche.", "o": ["der", "die"], "a": "die", "why": "Wohin? → Akkusativ: die Küche bleibt die.", "ru": "Куда? → Akkusativ: die остаётся die."},
+  { part: P('Teil 5: im, am, ins', 'Часть 5: im, am, ins'), "q": "Die Milch steht ___ Kühlschrank.", "o": ["im", "ins"], "a": "im", "why": "Wo? → in dem = im.", "ru": "Где? → in dem = im."},
+  {"q": "Ich gehe ___ Kino.", "o": ["im", "ins"], "a": "ins", "why": "Wohin? → in das = ins.", "ru": "Куда? → in das = ins."},
+  {"q": "Wir treffen uns ___ Bahnhof.", "o": ["am", "an"], "a": "am", "why": "Wo? → an dem = am.", "ru": "Где? → an dem = am."},
+  {"q": "Ich stelle die Blumen ___ Fenster.", "o": ["am", "ans"], "a": "ans", "why": "Wohin? → an das = ans.", "ru": "Куда? → an das = ans."}
+], (r, n) => { document.getElementById('score-tasks-wo-wohin').textContent = `Ergebnis: ${r} von ${n}.`; });
+build('build-wo-wohin', [
+ {
+  "pre": "Das Buch",
+  "a": [
+   "liegt",
+   "auf",
+   "dem",
+   "Tisch"
+  ],
+  "ru": "Книга лежит на столе.",
+  "why": "Wo? → auf dem Tisch.",
+  "why_ru": "Где? → auf dem Tisch."
+ },
+ {
+  "pre": "Ich",
+  "a": [
+   "lege",
+   "das Buch",
+   "auf",
+   "den",
+   "Tisch"
+  ],
+  "ru": "Я кладу книгу на стол.",
+  "why": "Wohin? → auf den Tisch.",
+  "why_ru": "Куда? → auf den Tisch."
+ },
+ {
+  "pre": "Die Milch",
+  "a": [
+   "steht",
+   "im",
+   "Kühlschrank"
+  ],
+  "ru": "Молоко стоит в холодильнике.",
+  "why": "Wo? → im Kühlschrank.",
+  "why_ru": "Где? → im Kühlschrank."
+ },
+ {
+  "pre": "Ich",
+  "a": [
+   "stelle",
+   "die Milch",
+   "in",
+   "den",
+   "Kühlschrank"
+  ],
+  "ru": "Я ставлю молоко в холодильник.",
+  "why": "Wohin? → in den Kühlschrank.",
+  "why_ru": "Куда? → in den Kühlschrank."
+ },
+ {
+  "pre": "Das Bild",
+  "a": [
+   "hängt",
+   "an",
+   "der",
+   "Wand"
+  ],
+  "ru": "Картина висит на стене.",
+  "why": "Wo? → an der Wand.",
+  "why_ru": "Где? → an der Wand."
+ },
+ {
+  "pre": "Wir",
+  "a": [
+   "hängen",
+   "das Bild",
+   "an",
+   "die",
+   "Wand"
+  ],
+  "ru": "Мы вешаем картину на стену.",
+  "why": "Wohin? → an die Wand.",
+  "why_ru": "Куда? → an die Wand."
+ },
+ {
+  "pre": "Der Schlüssel",
+  "a": [
+   "steckt",
+   "in",
+   "der",
+   "Tasche"
+  ],
+  "ru": "Ключ в сумке.",
+  "why": "Wo? → in der Tasche.",
+  "why_ru": "Где? → in der Tasche."
+ },
+ {
+  "pre": "Ich",
+  "a": [
+   "gehe",
+   "ins",
+   "Zimmer"
+  ],
+  "ru": "Я иду в комнату.",
+  "why": "Wohin? → in das = ins.",
+  "why_ru": "Куда? → in das = ins."
+ }
+], (r, n) => { document.getElementById('score-build-wo-wohin').textContent = `Ergebnis: ${r} von ${n}.`; });
+quiz('test-wo-wohin', [
+  {"q": "Wo? → welcher Kasus?", "o": ["Dativ", "Akkusativ"], "a": "Dativ", "why": "Wo? → Dativ.", "ru": "Где? → Dativ."},
+  {"q": "Wohin? → welcher Kasus?", "o": ["Dativ", "Akkusativ"], "a": "Akkusativ", "why": "Wohin? → Akkusativ.", "ru": "Куда? → Akkusativ."},
+  {"q": "in + dem = ?", "o": ["ins", "im"], "a": "im", "why": "in dem = im.", "ru": "in dem = im."},
+  {"q": "Welcher Satz ist richtig?", "o": ["Ich lege das Buch auf dem Tisch.", "Ich lege das Buch auf den Tisch."], "a": "Ich lege das Buch auf den Tisch.", "why": "legen = Bewegung → Akkusativ.", "ru": "legen — движение → Akkusativ."}
+], (r, n) => { document.getElementById('score-wo-wohin').textContent = `Ergebnis: ${r} von ${n}.`; });
 
 document.querySelectorAll('.askForm').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
