@@ -17,7 +17,12 @@
   --link: #1a0dab;
   --ok: #188038;
   --bad: #c5221f;
-  --trc: #1a73e8;
+  --trc: #5f6368;
+  /* род: der — синий, das — зелёный, die — красный, Plural — оранжевый */
+  --m: #1a73e8;
+  --n: #188038;
+  --f: #d93025;
+  --pl: #b06000;
   --font: "Inter", Arial, "Helvetica Neue", Helvetica, sans-serif;
   color-scheme: light;
 }
@@ -97,7 +102,7 @@ th { font-weight: normal; color: var(--muted); font-size: 14px; }
 .ex { display: grid; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--line); }
 .mist { display: grid; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line); }
 .mist s { color: var(--bad); }
-.mist .good { color: var(--ok); }
+.mist .good { font-weight: bold; }
 
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
 /* полировка: пилюли, мягкие плашки; глагол в конце — зелёный, как в видео */
@@ -108,10 +113,10 @@ body:not(.tr-on) .tr-block { display: none; }
 .trsw button[aria-pressed="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(60,64,67,.3); }
 .btn-in { border-radius: 18px; padding: 6px 16px; }
 .levels button { border-radius: 18px; }
-.meta .lv { display: inline-block; background: #e6f4ea; color: var(--ok); border-radius: 12px; padding: 1px 10px; margin-right: 6px; font-weight: bold; }
+.meta .lv { display: inline-block; background: var(--soft); color: var(--fg); border-radius: 12px; padding: 1px 10px; margin-right: 6px; font-weight: bold; }
 .video { border-radius: 12px; overflow: hidden; border-color: transparent; }
-.rule { background: var(--soft); border-left: 4px solid var(--ok); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 17px; }
-.rule .de:last-child, td:last-child b { color: var(--ok); }
+.rule { background: var(--soft); border-left: 4px solid var(--fg); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 17px; }
+.rule .de:last-child, td:last-child > b:only-of-type:not(.dat):not(.akk) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 table { border-radius: 8px; }
 th { background: var(--soft); }
 .cnt { background: var(--soft); border-radius: 12px; padding: 2px 10px; font-size: 13px; }
@@ -194,6 +199,14 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
   .list .d { grid-column: 1 / -1; }
   .lesson h1 { font-size: 25px; }
 }
+/* перевод и пояснение «!» — как цитата: серая черта, сдвиг на абзац */
+.ex > .tr, .mist > .tr, p.tr { display: block; margin-left: 1.5em; padding-left: 12px; border-left: 3px solid var(--line); }
+p.tr { margin-top: -4px; }
+.note { margin: 6px 0 0 1.5em; padding: 2px 0 2px 12px; background: none; border-left: 3px solid var(--line); border-radius: 0; }
+.note .tr { border: 0; padding: 0; margin: 4px 0 0; }
+.m { color: var(--m); } .n { color: var(--n); } .f { color: var(--f); } .pl { color: var(--pl); }
+.genus { grid-column: 1 / -1; font-size: 14px; color: var(--muted); padding-block: 8px; }
+.genus b { margin-right: 10px; }
 </style>
 
 <!-- ================= Startseite ================= -->
@@ -294,10 +307,10 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
         <table>
           <thead><tr><th></th><th><b class="dat">Wo?</b> · Dativ</th><th><b class="akk">Wohin?</b> · Akkusativ</th></tr></thead>
           <tbody>
-            <tr><td>der Tisch</td><td>auf <b class="dat">dem</b> Tisch</td><td>auf <b class="akk">den</b> Tisch</td></tr>
-            <tr><td>die Wand</td><td>an <b class="dat">der</b> Wand</td><td>an <b class="akk">die</b> Wand</td></tr>
-            <tr><td>das Sofa</td><td>auf <b class="dat">dem</b> Sofa</td><td>auf <b class="akk">das</b> Sofa</td></tr>
-            <tr><td>die Kartons</td><td>zwischen <b class="dat">den</b> Kartons</td><td>zwischen <b class="akk">die</b> Kartons</td></tr>
+            <tr><td class="m">der Tisch</td><td>auf <b class="dat">dem</b> Tisch</td><td>auf <b class="akk">den</b> Tisch</td></tr>
+            <tr><td class="f">die Wand</td><td>an <b class="dat">der</b> Wand</td><td>an <b class="akk">die</b> Wand</td></tr>
+            <tr><td class="n">das Sofa</td><td>auf <b class="dat">dem</b> Sofa</td><td>auf <b class="akk">das</b> Sofa</td></tr>
+            <tr><td class="pl">die Kartons</td><td>zwischen <b class="dat">den</b> Kartons</td><td>zwischen <b class="akk">die</b> Kartons</td></tr>
           </tbody>
         </table>
       </div>
@@ -669,10 +682,10 @@ textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(-
       <p class="tr">Меняется только мужской род: der → den, ein → einen. Женский, средний род и множественное число остаются как были.</p>
       <div class="tbl">
         <table>
-          <thead><tr><th></th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr></thead>
+          <thead><tr><th></th><th class="m">maskulin</th><th class="f">feminin</th><th class="n">neutral</th><th class="pl">Plural</th></tr></thead>
           <tbody>
-            <tr><td>Nominativ</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
-            <tr><td>Akkusativ</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+            <tr><td>Nominativ</td><td class="m">der / ein</td><td class="f">die / eine</td><td class="n">das / ein</td><td class="pl">die / –</td></tr>
+            <tr><td>Akkusativ</td><td class="m"><b>den / einen</b></td><td class="f">die / eine</td><td class="n">das / ein</td><td class="pl">die / –</td></tr>
           </tbody>
         </table>
       </div>
@@ -1039,15 +1052,20 @@ const WORDS = {
   ],
 };
 const speaker = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4"/></svg>';
+// род: der → синий, das → зелёный, die → красный; существительные только во мн. ч. — в PLURAL (оранжевые)
+const GENUS = {der: 'm', das: 'n', die: 'f'};
+const PLURAL = new Set(['die Hausaufgaben', 'die Kopfschmerzen']);
+const genus = de => de.replace(/^(der|die|das) [^ ,.!?]+/, (w, a) => `<span class="${PLURAL.has(w) ? 'pl' : GENUS[a]}">${w}</span>`);
 const wordHtml = ([de, ru]) => `
   <div class="word"><button class="say" type="button" data-say="${de}" aria-label="Aussprache: ${de}">${speaker}</button>
-  <div><div class="de">${de}</div><div class="tr">${ru}</div></div></div>`;
+  <div><div class="de">${genus(de)}</div><div class="tr">${ru}</div></div></div>`;
 // список слов или группы [заголовок, перевод, слова]
 document.querySelectorAll('[data-words]').forEach(box => {
   const list = WORDS[box.dataset.words];
-  if (!Array.isArray(list[0][2])) { box.innerHTML = list.map(wordHtml).join(''); return; }
+  const legend = '<div class="genus"><b class="m">der</b><b class="n">das</b><b class="f">die</b><b class="pl">die (Plural)</b></div>';
+  if (!Array.isArray(list[0][2])) { box.innerHTML = legend + list.map(wordHtml).join(''); return; }
   box.classList.remove('words');
-  box.innerHTML = list.map(([de, ru, ws], k) => `<details class="sub"${k ? '' : ' open'}>
+  box.innerHTML = legend + list.map(([de, ru, ws], k) => `<details class="sub"${k ? '' : ' open'}>
     <summary>${de}<span class="tr"> · ${ru}</span> <span class="cnt">${ws.length}</span></summary>
     <div class="words">${ws.map(wordHtml).join('')}</div></details>`).join('');
 });
