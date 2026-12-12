@@ -116,7 +116,7 @@ body:not(.tr-on) .tr-block { display: none; }
 .meta .lv { display: inline-block; background: var(--soft); color: var(--fg); border-radius: 12px; padding: 1px 10px; margin-right: 6px; font-weight: bold; }
 .video { border-radius: 12px; overflow: hidden; border-color: transparent; }
 .rule { background: var(--soft); border-left: 4px solid var(--fg); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 17px; }
-.rule .de:last-child, td:last-child > b:only-of-type:not(.dat):not(.akk) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rule .de:last-child, td:last-child > b:only-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 table { border-radius: 8px; }
 th { background: var(--soft); }
 .cnt { background: var(--soft); border-radius: 12px; padding: 2px 10px; font-size: 13px; }
@@ -154,7 +154,6 @@ details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
 .say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; color: var(--trc); border: 1.5px solid var(--trc); }
 .say.say-in svg { width: 13px; height: 13px; }
 .note { text-align: left; }
-.dat { color: #1a73e8; } .akk { color: #e8710a; }
 .word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
 .word div { min-width: 0; }
 .say { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; }
@@ -284,20 +283,20 @@ p.tr { margin-top: -4px; }
     <div class="secs">
     <details class="sec" open>
       <summary><h2>Erklärung<span class="tr"> · объяснение</span></h2><span class="cnt"></span></summary>
-      <p>Mit <b class="dat">Wo?</b> fragen wir nach dem Ort: Etwas ist schon da und bewegt sich nicht. Mit <b class="akk">Wohin?</b> fragen wir nach der Richtung: Etwas bewegt sich.</p>
+      <p>Mit <b>Wo?</b> fragen wir nach dem Ort: Etwas ist schon da und bewegt sich nicht. Mit <b>Wohin?</b> fragen wir nach der Richtung: Etwas bewegt sich.</p>
       <p class="tr">Wo? — где? Предмет уже на месте и не движется. Wohin? — куда? Предмет движется: его кладут, ставят, вешают.</p>
-      <div class="rule"><b class="dat">Wo?</b> → Dativ: Das Buch liegt auf <b class="dat">dem</b> Tisch.<br><b class="akk">Wohin?</b> → Akkusativ: Ich lege das Buch auf <b class="akk">den</b> Tisch.</div>
+      <div class="rule"><b>Wo?</b> → Dativ: Das Buch liegt auf <span class="m"><b>dem</b> Tisch</span>.<br><b>Wohin?</b> → Akkusativ: Ich lege das Buch auf <span class="m"><b>den</b> Tisch</span>.</div>
       <p class="tr" style="margin-top:-4px">Книга лежит на столе. Я кладу книгу на стол.</p>
       <p>Für Wo? und Wohin? gibt es Verben-Paare:</p>
       <p class="tr">Для «где» и «куда» в немецком есть пары глаголов:</p>
       <div class="tbl">
         <table>
-          <thead><tr><th><b class="dat">Wo?</b> · Dativ</th><th><b class="akk">Wohin?</b> · Akkusativ</th></tr></thead>
+          <thead><tr><th><b>Wo?</b> · Dativ</th><th><b>Wohin?</b> · Akkusativ</th></tr></thead>
           <tbody>
-            <tr><td><b>liegen</b>: Das Handy liegt auf <b class="dat">dem</b> Sofa.</td><td><b>legen</b>: Ich lege das Handy auf <b class="akk">das</b> Sofa.</td></tr>
-            <tr><td><b>stehen</b>: Die Flasche steht <b class="dat">im</b> Kühlschrank.</td><td><b>stellen</b>: Ich stelle die Flasche in <b class="akk">den</b> Kühlschrank.</td></tr>
-            <tr><td><b>hängen</b>: Das Bild hängt an <b class="dat">der</b> Wand.</td><td><b>hängen</b>: Ich hänge das Bild an <b class="akk">die</b> Wand.</td></tr>
-            <tr><td><b>stecken</b>: Der Schlüssel steckt in <b class="dat">der</b> Tasche.</td><td><b>stecken</b>: Ich stecke den Schlüssel in <b class="akk">die</b> Tasche.</td></tr>
+            <tr><td><b>liegen</b>: Das Handy liegt auf <span class="n"><b>dem</b> Sofa</span>.</td><td><b>legen</b>: Ich lege das Handy auf <span class="n"><b>das</b> Sofa</span>.</td></tr>
+            <tr><td><b>stehen</b>: Die Flasche steht <span class="m"><b>im</b> Kühlschrank</span>.</td><td><b>stellen</b>: Ich stelle die Flasche in <span class="m"><b>den</b> Kühlschrank</span>.</td></tr>
+            <tr><td><b>hängen</b>: Das Bild hängt an <span class="f"><b>der</b> Wand</span>.</td><td><b>hängen</b>: Ich hänge das Bild an <span class="f"><b>die</b> Wand</span>.</td></tr>
+            <tr><td><b>stecken</b>: Der Schlüssel steckt in <span class="f"><b>der</b> Tasche</span>.</td><td><b>stecken</b>: Ich stecke den Schlüssel in <span class="f"><b>die</b> Tasche</span>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -305,16 +304,16 @@ p.tr { margin-top: -4px; }
       <p class="tr">Эти предлоги бывают и с Dativ, и с Akkusativ: in (в), an (у, на стене), auf (на), über (над), unter (под), vor (перед), hinter (за), neben (рядом), zwischen (между).</p>
       <div class="tbl">
         <table>
-          <thead><tr><th></th><th><b class="dat">Wo?</b> · Dativ</th><th><b class="akk">Wohin?</b> · Akkusativ</th></tr></thead>
+          <thead><tr><th></th><th><b>Wo?</b> · Dativ</th><th><b>Wohin?</b> · Akkusativ</th></tr></thead>
           <tbody>
-            <tr><td class="m">der Tisch</td><td>auf <b class="dat">dem</b> Tisch</td><td>auf <b class="akk">den</b> Tisch</td></tr>
-            <tr><td class="f">die Wand</td><td>an <b class="dat">der</b> Wand</td><td>an <b class="akk">die</b> Wand</td></tr>
-            <tr><td class="n">das Sofa</td><td>auf <b class="dat">dem</b> Sofa</td><td>auf <b class="akk">das</b> Sofa</td></tr>
-            <tr><td class="pl">die Kartons</td><td>zwischen <b class="dat">den</b> Kartons</td><td>zwischen <b class="akk">die</b> Kartons</td></tr>
+            <tr><td class="m"><b>der</b> Tisch</td><td>auf <span class="m"><b>dem</b> Tisch</span></td><td>auf <span class="m"><b>den</b> Tisch</span></td></tr>
+            <tr><td class="f"><b>die</b> Wand</td><td>an <span class="f"><b>der</b> Wand</span></td><td>an <span class="f"><b>die</b> Wand</span></td></tr>
+            <tr><td class="n"><b>das</b> Sofa</td><td>auf <span class="n"><b>dem</b> Sofa</span></td><td>auf <span class="n"><b>das</b> Sofa</span></td></tr>
+            <tr><td class="pl"><b>die</b> Kartons</td><td>zwischen <span class="pl"><b>den</b> Kartons</span></td><td>zwischen <span class="pl"><b>die</b> Kartons</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Kurzformen: in dem = <b class="dat">im</b>, an dem = <b class="dat">am</b>, in das = <b class="akk">ins</b>, an das = <b class="akk">ans</b>.</p>
+      <p style="margin-top:14px">Kurzformen: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.</p>
       <p class="tr">Слитные формы: in dem = im, an dem = am, in das = ins, an das = ans.</p>
       <div class="ex" data-say="Ich bin im Zimmer."><span>– Wo bist du?</span><span class="de">– Ich bin im Zimmer.</span><span class="tr">– Где ты? – Я в комнате.</span><div class="note">Wo? → Dativ: in dem Zimmer = im Zimmer. Aber: Ich gehe ins Zimmer (Wohin? → in das).<span class="tr">Где? → Dativ: im Zimmer. Но «иду в комнату» — ins Zimmer (куда? → in das).</span></div></div>
     </details>
