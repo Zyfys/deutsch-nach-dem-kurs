@@ -7,16 +7,23 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: как у Google — белый лист, одна центральная колонка, чёрный текст, синие ссылки.
-   Весь текст на немецком; .tr — перевод на выбранный язык, виден только при включённом переключателе */
+   Весь текст на немецком; .tr — перевод на выбранный язык, виден только при включённом переключателе.
+   Правила вёрстки — скилл site-ui (.claude/skills/site-ui): один слой стилей, без отрицательных отступов и inline-margin,
+   проверка — node tools/site-check/check.mjs */
 :root {
   --bg: #ffffff;
   --fg: #202124;
   --muted: #5f6368;
-  --line: #dadce0;
-  --soft: #f8f9fa;
+  --faint: #9aa0a6;
+  --line: #e3e5e8;
+  --line-strong: #dadce0;
+  --soft: #f6f7f9;
+  --hover: #eef0f3;
   --link: #1a0dab;
   --ok: #188038;
+  --ok-bg: #e6f4ea;
   --bad: #c5221f;
+  --bad-bg: #fce8e6;
   --trc: #5f6368;
   /* род: der — синий, das — зелёный, die — красный, Plural — оранжевый */
   --m: #1a73e8;
@@ -24,203 +31,212 @@
   --f: #d93025;
   --pl: #b06000;
   --font: "Inter", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --r: 12px;
+  --pill: 999px;
+  --shadow: 0 1px 2px rgba(60,64,67,.18), 0 1px 3px 1px rgba(60,64,67,.08);
+  --gap: 14px;              /* шаг между блоками текста */
+  --gut: max(16px, env(safe-area-inset-left, 0px));
   color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--bg); color: var(--fg);
-  font: 16px/1.55 var(--font);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  padding-inline: var(--gut) max(16px, env(safe-area-inset-right, 0px));
+  overflow-wrap: break-word;
 }
 a { color: var(--link); text-decoration: none; }
-a:hover { color: var(--fg); }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--m); outline-offset: 2px; }
+b, strong, .de { font-weight: 600; }
 
-body:not(.tr-on) .tr { display: none; }
+/* ---------- Übersetzung ---------- */
+body:not(.tr-on) .tr, body:not(.tr-on) .tr-block { display: none; }
 .tr { color: var(--trc); font-size: .95em; }
-.why { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; border: 1.5px solid var(--trc); border-radius: 50%; background: var(--bg); color: var(--trc); font: bold 13px/1 var(--font); cursor: pointer; padding: 0; }
-.why[aria-expanded="true"] { background: var(--trc); color: var(--bg); }
-.note { margin-top: 6px; padding: 8px 12px; background: var(--soft); border-left: 3px solid var(--trc); font-size: 15px; }
-.note .tr { display: block; margin-top: 4px; }
+.tr-block { display: block; }
+/* перевод и пояснение «!» — как цитата: серая черта, сдвиг на абзац */
+.ex > .tr, .mist > .tr, p.tr { display: block; margin-left: 1.25em; padding-left: 12px; border-left: 3px solid var(--line-strong); line-height: 1.5; }
 
-.top { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding-block: 16px; font-size: 14px; }
-.trsw { display: flex; align-items: center; gap: 4px; color: var(--muted); }
-.trsw button { border: 0; background: none; padding: 4px 6px; cursor: pointer; color: var(--link); border-radius: 4px; }
-.trsw button[aria-pressed="true"] { color: var(--fg); background: var(--soft); }
+/* ---------- Kopf ---------- */
+.top { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding-block: 16px; font-size: 14px; }
+.trsw { display: flex; align-items: center; gap: 2px; color: var(--muted); background: var(--soft); border-radius: var(--pill); padding: 3px 3px 3px 12px; white-space: nowrap; }
+.trsw button { border: 0; background: none; padding: 5px 12px; cursor: pointer; color: var(--link); border-radius: var(--pill); }
+.trsw button:hover { background: var(--hover); }
+.trsw button[aria-pressed="true"] { color: var(--fg); background: var(--bg); box-shadow: var(--shadow); }
 .trsw button:disabled { color: var(--muted); cursor: default; }
-.btn-in { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; color: var(--link); }
+.btn-in { border: 1px solid var(--line-strong); background: var(--bg); border-radius: var(--pill); padding: 6px 16px; cursor: pointer; color: var(--link); }
+.btn-in:hover { background: var(--soft); }
 
-/* ---------- Startseite ---------- */
-.home { max-width: 640px; margin: 0 auto; padding-top: 9vh; display: grid; gap: 28px; }
-.logo { text-align: center; font-size: clamp(34px, 8.5vw, 56px); letter-spacing: -2px; text-wrap: balance; font-weight: 700; margin: 0; line-height: 1; }
-.logo small { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 10px; line-height: 1.4; }
-.search { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 24px; padding: 0 18px; height: 48px; }
+.search { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line-strong); border-radius: var(--pill); padding: 0 18px; height: 48px; background: var(--bg); transition: box-shadow .15s; }
 .search:hover, .search:focus-within { box-shadow: 0 1px 6px rgba(32,33,36,.28); border-color: transparent; }
 .search svg { flex: none; }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; background: transparent; color: var(--fg); }
+.search input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* ---------- Startseite ---------- */
+.home { max-width: 640px; margin: 0 auto; padding-top: 9vh; display: grid; gap: 28px; }
+.logo { text-align: center; font-size: clamp(34px, 8.5vw, 56px); letter-spacing: -.04em; text-wrap: balance; font-weight: 700; margin: 0; line-height: 1.05; }
+.logo small { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 12px; line-height: 1.45; text-wrap: balance; }
 .levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.levels button { border: 1px solid var(--soft); background: var(--soft); border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
-.levels button:hover { border-color: var(--line); }
-.levels button[aria-pressed="true"] { border-color: var(--fg); }
+.levels button { border: 1px solid var(--soft); background: var(--soft); border-radius: var(--pill); padding: 7px 16px; cursor: pointer; font-size: 14px; }
+.levels button:hover { background: var(--hover); }
+.levels button[aria-pressed="true"] { border-color: var(--fg); background: var(--bg); }
 
-.list h2 { font-size: 14px; font-weight: normal; color: var(--muted); margin: 0 0 6px; }
+.list h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
 .list ul { list-style: none; margin: 0; padding: 0; }
-.list li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); align-items: baseline; }
+.list li { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 14px; padding-block: 12px; border-top: 1px solid var(--line); align-items: baseline; }
 .list li:last-child { border-bottom: 1px solid var(--line); }
-.list .d, .list .l { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.list .d, .list .l { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.list .l { background: var(--soft); border-radius: var(--pill); padding: 1px 9px; white-space: nowrap; }
 .list .t { min-width: 0; }
+.list .t a { font-weight: 500; }
 .list .t > span { color: var(--muted); }
-.empty { color: var(--muted); padding-block: 10px; }
+.empty { color: var(--muted); padding-block: 12px; }
 
-footer { max-width: 640px; margin: 64px auto 0; padding-block: 18px 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+footer { max-width: 680px; margin: 72px auto 0; padding-block: 20px 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
 footer a { color: var(--muted); }
-.note { text-align: center; font-size: 13px; color: var(--muted); }
+#home footer { max-width: 640px; }
 
-/* ---------- Lektion ---------- */
-.lesson-top { display: flex; align-items: center; gap: 12px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); flex-wrap: wrap; }
-.lesson-top .mini { font-size: 18px; font-weight: 700; color: var(--fg); letter-spacing: -.5px; }
-.lesson-top .search { height: 40px; flex: 1 1 240px; max-width: 480px; }
-.lesson-top .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; font-size: 14px; }
+/* ---------- Lektion: Kopf ---------- */
+.lesson-top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding-block: 12px; border-bottom: 1px solid var(--line); margin-inline: calc(-1 * var(--gut)) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-inline: var(--gut) max(16px, env(safe-area-inset-right, 0px)); background: rgba(255,255,255,.92); position: sticky; top: 0; z-index: 5; backdrop-filter: saturate(1.4) blur(8px); }
+.lesson-top .mini { font-size: 18px; font-weight: 700; color: var(--fg); letter-spacing: -.02em; white-space: nowrap; }
+.lesson-top .mini:hover { text-decoration: none; }
+.lesson-top .search { height: 40px; flex: 1 1 220px; max-width: 460px; }
+.lesson-top .right { margin-left: auto; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; font-size: 14px; }
 
-.lesson { max-width: 680px; margin: 0 auto; padding-top: 24px; display: grid; gap: 36px; }
+/* ---------- Lektion: Inhalt ---------- */
+.lesson { max-width: 680px; margin: 0 auto; padding-top: 24px; display: grid; gap: 32px; }
+.lesson > *, .secs > * { min-width: 0; }
+.back { font-size: 14px; }
 .meta { font-size: 14px; color: var(--muted); }
-.lesson h1 { font-size: 30px; font-weight: 700; letter-spacing: -.6px; margin: 4px 0 0; line-height: 1.25; text-wrap: balance; }
-.video { aspect-ratio: 16 / 9; max-width: 100%; background: var(--soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; }
-section h2 { font-size: 20px; font-weight: normal; margin: 0 0 10px; }
-section p { margin: 0 0 10px; }
-p.tr { margin-top: -6px; }
-.rule { border-left: 3px solid var(--fg); padding: 4px 0 4px 14px; margin: 14px 0; }
-.tbl { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { font-weight: normal; color: var(--muted); font-size: 14px; }
-.de { font-weight: bold; }
-.ex { display: grid; gap: 2px; padding-block: 8px; border-bottom: 1px solid var(--line); }
-.mist { display: grid; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line); }
-.mist s { color: var(--bad); }
-.mist .good { font-weight: bold; }
+.back + .meta { margin-top: 14px; }
+.meta .lv { display: inline-block; background: var(--soft); color: var(--fg); border-radius: var(--pill); padding: 1px 10px; margin-right: 8px; font-weight: 600; font-size: 13px; }
+.lesson h1 { font-size: 32px; font-weight: 700; letter-spacing: -.025em; margin: 6px 0 0; line-height: 1.2; text-wrap: balance; }
+.video { aspect-ratio: 16 / 9; max-width: 100%; background: var(--soft); border-radius: var(--r); overflow: hidden; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; }
+.video iframe { display: block; }
 
-.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
-/* полировка: пилюли, мягкие плашки; глагол в конце — зелёный, как в видео */
-.tr-block { display: block; }
-body:not(.tr-on) .tr-block { display: none; }
-.trsw { background: var(--soft); border-radius: 18px; padding: 3px 4px 3px 12px; }
-.trsw button { border-radius: 14px; padding: 4px 12px; }
-.trsw button[aria-pressed="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(60,64,67,.3); }
-.btn-in { border-radius: 18px; padding: 6px 16px; }
-.levels button { border-radius: 18px; }
-.meta .lv { display: inline-block; background: var(--soft); color: var(--fg); border-radius: 12px; padding: 1px 10px; margin-right: 6px; font-weight: bold; }
-.video { border-radius: 12px; overflow: hidden; border-color: transparent; }
-.rule { background: var(--soft); border-left: 4px solid var(--fg); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 17px; }
+/* Ритм: каждый блок отделён шагом --gap; перевод прижат к своему немецкому снизу (без отрицательных отступов) */
+.secs p, .secs .rule, .secs .tbl, .secs .steps { margin-block: 0 var(--gap); }
+.secs :is(p, .rule, .tbl):has(+ .tr) { margin-bottom: 6px; }
+.secs p.tr { margin-block: 0 var(--gap); }
+.secs p.tr + p:not(.tr), .secs p.tr + .tbl, .secs p.tr + .rule, .secs .tbl + p:not(.tr),
+.secs :is(.ex, .mist, .task, .build) + :is(p, .tbl, .rule) { margin-top: 18px; }
+.secs > details > p:last-child, .secs [data-v] > :last-child { margin-bottom: 0; }
+
+.rule { background: var(--soft); border-left: 4px solid var(--fg); border-radius: 0 var(--r) var(--r) 0; padding: 12px 16px; font-size: 17px; line-height: 1.55; }
 .rule .de:last-child, td:last-child > b:only-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-table { border-radius: 8px; }
-th { background: var(--soft); }
-.cnt { background: var(--soft); border-radius: 12px; padding: 2px 10px; font-size: 13px; }
-.cnt:empty { display: none; }
-details > summary:hover::after { border-color: var(--fg); }
-.ex { padding-block: 12px; }
-.opts button, .chip { border-radius: 18px; padding: 7px 16px; }
-.opts button.right { background: #e6f4ea; }
-.opts button.wrong { background: #fce8e6; }
-.slot { background: var(--soft); border: 0; border-radius: 10px; padding: 8px 10px; }
-.build.ok .slot { background: #e6f4ea; } .build.no .slot { background: #fce8e6; }
-.check { border-radius: 18px; }
-.word { padding-block: 10px; }
-.note { border-radius: 0 8px 8px 0; }
-.mist { padding-block: 12px; }
-textarea { border-radius: 10px; }
-.send { border-radius: 18px; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child > td { border-bottom: 0; }
+th { font-weight: 500; color: var(--muted); font-size: 13px; background: var(--soft); }
 
 /* разделы урока — раскрывающиеся строки, как вопросы в FAQ */
 .secs { display: grid; }
+details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; -webkit-tap-highlight-color: transparent; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 6px 4px auto; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg); transition: transform .15s; }
+details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+details > summary:hover::after { border-color: var(--fg); }
 details.sec { border-top: 1px solid var(--line); }
 details.sec:last-child { border-bottom: 1px solid var(--line); }
-details.sec[open] { padding-bottom: 20px; }
-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
-details > summary::-webkit-details-marker { display: none; }
-details > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px 4px auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
-details[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
-details.sec > summary { padding: 18px 0; }
-details.sec > summary h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.2px; }
-details.sec > summary h2 .tr { font-weight: 400; }
-.cnt { color: var(--muted); font-size: 14px; white-space: nowrap; }
+details.sec[open] { padding-bottom: 28px; }
+details.sec > summary { padding: 20px 0; }
+details.sec > summary h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; min-width: 0; }
+details > summary h2 .tr { font-weight: 400; }
+.cnt { flex: none; color: var(--muted); background: var(--soft); border-radius: var(--pill); padding: 1px 10px; font-size: 13px; font-weight: 400; white-space: nowrap; }
+.cnt:empty { display: none; }
 details.sub { border-top: 1px solid var(--line); }
-details.sub > summary { padding: 12px 0; font-weight: bold; }
-details.sub > summary .tr, details.sub > summary .cnt { font-weight: normal; }
-.say.say-in { display: inline-grid; width: 22px; height: 22px; margin-left: 6px; vertical-align: -3px; color: var(--trc); border: 1.5px solid var(--trc); }
-.say.say-in svg { width: 13px; height: 13px; }
-.note { text-align: left; }
-.word { display: flex; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--line); min-width: 0; }
-.word div { min-width: 0; }
-.say { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; }
-.say:hover { background: var(--soft); }
+details.sub > summary { padding: 14px 0; font-weight: 600; }
+details.sub > summary .tr, details.sub > summary .cnt { font-weight: 400; }
+details.sub[open] { padding-bottom: 12px; }
 
-.task { padding-block: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
-.opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.opts button { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
-.opts button:hover { background: var(--soft); }
-.opts button.right { border-color: var(--ok); color: var(--ok); }
-.opts button.wrong { border-color: var(--bad); color: var(--bad); }
+/* Satz mit Übersetzung, «!» und 🔊 */
+.ex { display: grid; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.ex:last-child, .task:last-child, .build:last-child { border-bottom: 0; }
+.nobr { white-space: nowrap; }
+.acts { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; position: relative; top: -1px; white-space: nowrap; }
+.why, .say.say-in { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: 0; padding: 0; border: 1.5px solid var(--faint); border-radius: 50%; background: var(--bg); color: var(--trc); cursor: pointer; }
+.why { font: 700 13px/1 var(--font); }
+.why:hover, .say.say-in:hover { border-color: var(--fg); color: var(--fg); }
+.why[aria-expanded="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.say.say-in svg { width: 13px; height: 13px; }
+.note { margin: 4px 0 0 1.25em; padding: 2px 0 2px 12px; border-left: 3px solid var(--line-strong); font-size: 15px; line-height: 1.5; color: var(--trc); }
+.note .tr { display: block; margin-top: 4px; }
+
+/* Typische Fehler */
+.mist { display: grid; gap: 4px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.mist:last-child { border-bottom: 0; }
+.mist s { color: var(--bad); text-decoration-thickness: 1.5px; }
+.mist .good { font-weight: 600; }
+.m { color: var(--m); } .n { color: var(--n); } .f { color: var(--f); } .pl { color: var(--pl); }
+
+/* Wortschatz */
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; }
+.word { display: flex; align-items: center; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); min-width: 0; line-height: 1.4; }
+.word div { min-width: 0; }
+.say { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg); color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.say:hover { background: var(--soft); color: var(--fg); }
+.genus { grid-column: 1 / -1; font-size: 13px; color: var(--muted); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* Übung */
+p.fb { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+/* заголовок диалога: p.fb прямо перед фразами */
+.secs p.fb:has(+ .ex) { font-size: 15px; font-weight: 600; color: var(--fg); margin: 26px 0 2px; }
+.secs p.fb:has(+ .ex):is(summary + *, :first-child) { margin-top: 0; }
+.task { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.opts, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button, .chip { min-height: 38px; border: 1px solid var(--line-strong); background: var(--bg); border-radius: var(--pill); padding: 6px 16px; cursor: pointer; line-height: 1.35; text-align: left; transition: background .12s, border-color .12s; }
+.opts button:hover, .chip:hover { background: var(--soft); border-color: var(--faint); }
+.opts button.right { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+.opts button.wrong { border-color: var(--bad); color: var(--bad); background: var(--bad-bg); }
+.opts button:disabled { cursor: default; }
 .fb { font-size: 14px; color: var(--muted); }
-.fb b { font-weight: normal; }
+.fb b { font-weight: 600; }
 .fb .y { color: var(--ok); } .fb .n { color: var(--bad); }
-.score { font-size: 15px; }
-.part { font-size: 16px; font-weight: bold; margin: 22px 0 2px; }
-.part .tr { font-weight: normal; }
+.score { font-size: 15px; font-weight: 500; }
+.score:empty { display: none; }
+.part { font-size: 16px; font-weight: 600; margin: 26px 0 2px; }
+.part:first-child { margin-top: 4px; }
+.part .tr { font-weight: 400; }
 
 /* Satzbau: Wörter antippen, sie wandern in die Zeile */
-.build { padding-block: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
-.slot { min-height: 46px; padding: 6px 0; border-bottom: 2px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.slot:empty::before { content: '…'; color: var(--muted); }
-.build.ok .slot { border-color: var(--ok); }
-.build.no .slot { border-color: var(--bad); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
-.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
-.chip:hover { background: var(--soft); }
-.slot .chip { border-color: var(--fg); }
-.chip:disabled { cursor: default; background: var(--bg); }
-.check { justify-self: start; border: 0; background: var(--ok); color: #fff; font-weight: bold; border-radius: 4px; padding: 8px 20px; cursor: pointer; }
+.build { padding-block: 16px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
+.slot { min-height: 52px; padding: 7px 10px; background: var(--soft); border: 1.5px dashed var(--line-strong); border-radius: var(--r); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.slot:empty::before { content: '…'; color: var(--faint); padding-left: 6px; }
+.slot .chip { border-color: var(--fg); background: var(--bg); }
+.build.ok .slot { border: 1.5px solid var(--ok); background: var(--ok-bg); }
+.build.no .slot { border: 1.5px solid var(--bad); background: var(--bad-bg); }
+.chips { min-height: 38px; }
+.chip:disabled { cursor: default; background: var(--bg); opacity: .35; }
+.check { justify-self: start; min-height: 38px; border: 0; background: var(--ok); color: #fff; font-weight: 600; border-radius: var(--pill); padding: 8px 20px; cursor: pointer; }
 .check:hover { background: #137333; }
-.check .tr { color: #fff; font-weight: normal; }
-.check[hidden] { display: none; }
+.check .tr { color: #fff; font-weight: 400; opacity: .9; }
 
-textarea { width: 100%; min-height: 90px; font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 10px; resize: vertical; background: var(--bg); color: var(--fg); }
-.send { margin-top: 8px; border: 1px solid var(--line); background: var(--soft); border-radius: 4px; padding: 8px 16px; cursor: pointer; }
-.back { font-size: 14px; }
+/* Fragen */
+textarea { display: block; width: 100%; min-height: 96px; font: inherit; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 10px 14px; resize: vertical; background: var(--bg); color: var(--fg); }
+textarea:focus { outline: 0; border-color: var(--m); box-shadow: 0 0 0 3px rgba(26,115,232,.15); }
+.send { margin-top: 10px; border: 1px solid var(--line-strong); background: var(--soft); border-radius: var(--pill); padding: 8px 20px; cursor: pointer; }
+.send:hover { background: var(--hover); }
 
-@media (max-width: 520px) {
-  .btn-in { display: none; }
-  .trsw { font-size: 0; padding-left: 4px; }
-  .trsw button { font-size: 0; padding: 4px 9px; }
-  .trsw button::after { content: attr(data-short); font-size: 14px; }
-  .list li { grid-template-columns: 1fr auto; }
-  .list .d { grid-column: 1 / -1; }
-  .lesson h1 { font-size: 25px; }
-}
-/* перевод и пояснение «!» — как цитата: серая черта, сдвиг на абзац */
-.ex > .tr, .mist > .tr, p.tr { display: block; margin-left: 1.5em; padding-left: 12px; border-left: 3px solid var(--line); }
-p.tr { margin-top: -4px; }
-.note { margin: 6px 0 0 1.5em; padding: 2px 0 2px 12px; background: none; border-left: 3px solid var(--line); border-radius: 0; }
-.note .tr { border: 0; padding: 0; margin: 4px 0 0; }
-.m { color: var(--m); } .n { color: var(--n); } .f { color: var(--f); } .pl { color: var(--pl); }
-.genus { grid-column: 1 / -1; font-size: 14px; color: var(--muted); padding-block: 8px; }
-.genus b { margin-right: 10px; }
 /* Sprachgamma: переключатель Alltag | IT, строки с лицом слева, режим «Verdecken» */
 main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] { display: none; }
-.lesson > *, .secs > * { min-width: 0; }
 .vsw { display: inline-flex; margin-top: 14px; font-size: 14px; }
-.steps { margin: 0 0 12px; padding-left: 1.4em; }
+.steps { padding-left: 1.4em; }
 .steps li { margin-bottom: 6px; }
-.gtools { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; }
-.gtools button { border: 1px solid var(--line); background: var(--bg); border-radius: 18px; padding: 6px 14px; cursor: pointer; font-size: 14px; }
+.gtools { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 6px; }
+.gtools button { min-height: 34px; border: 1px solid var(--line-strong); background: var(--bg); border-radius: var(--pill); padding: 5px 14px; cursor: pointer; font-size: 14px; }
 .gtools button:hover { background: var(--soft); }
 .gtools button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.lines .ex { grid-template-columns: 40px 1fr; column-gap: 8px; margin-inline: -8px; padding-inline: 8px; border-radius: 8px; }
-.lines .ex > * { grid-column: 2; }
+/* подсветка строки — тенью, а не отрицательным отступом: ничего не вылезает за колонку */
+.lines .ex { grid-template-columns: 40px 1fr; column-gap: 8px; border-radius: 4px; }
+.lines .ex > * { grid-column: 2; min-width: 0; }
 .lines .ex::before { grid-column: 1; grid-row: 1 / span 2; color: var(--muted); font-size: 14px; padding-top: 2px; }
 .lines .ex:nth-child(1)::before { content: 'ich'; }
 .lines .ex:nth-child(2)::before { content: 'du'; }
@@ -229,11 +245,30 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
 .lines .ex:nth-child(5)::before { content: 'ihr'; }
 .lines .ex:nth-child(6)::before { content: 'sie'; }
 .lines .ex > span:first-child b { color: var(--ok); }
-.lines .ex.now { background: var(--soft); }
+.lines .ex.now { background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
 .gam.cover .ex { cursor: pointer; }
 .gam.cover .ex:not(.open) > span:first-child { color: transparent; background: var(--soft); border-radius: 6px; user-select: none; }
 .gam.cover .ex:not(.open) > span:first-child b { color: transparent; }
 .gam.cover .ex:not(.open) > .tr { visibility: hidden; }
+
+@media (max-width: 520px) {
+  .btn-in { display: none; }
+  .trsw { font-size: 0; padding-left: 3px; }
+  .trsw button { font-size: 0; padding: 5px 10px; }
+  .trsw button::after { content: attr(data-short); font-size: 14px; }
+  .lesson-top { position: static; }
+  .lesson-top .right { margin-left: 0; width: 100%; justify-content: flex-end; }
+  .list li { grid-template-columns: 1fr auto; }
+  .list .d { grid-column: 1 / -1; }
+  .lesson { gap: 26px; }
+  .lesson h1 { font-size: 26px; }
+  details.sec > summary h2 { font-size: 18px; }
+  table { font-size: 14px; }
+  th, td { padding: 8px 9px; }
+  .rule { font-size: 16px; padding: 10px 14px; }
+  .ex > .tr, .mist > .tr, p.tr, .note { margin-left: .75em; padding-left: 10px; }
+  .words { grid-template-columns: 1fr; }
+}
 </style>
 
 <!-- ================= Startseite ================= -->
@@ -306,7 +341,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="gamma-nebensatz" data-show="alltag">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
+      <div class="meta"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
       <h1>Sprachgamma: Nebensätze — das Verb am Ende</h1>
       <div class="trsw vsw" role="group" aria-label="Wortschatz">Wortschatz: <button type="button" data-set="alltag">Alltag</button><button type="button" data-set="it">IT</button></div>
     </div>
@@ -317,7 +352,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Eine <span class="de">Sprachgamma</span> ist wie eine Tonleiter in der Musik: ein Satz, sechs Personen. Sie sprechen jede Zeile laut, bis die Form von allein kommt.</p>
       <p class="tr">Языковая гамма — как гамма в музыке: одна фраза, шесть лиц. Проговариваете каждую строку вслух, пока форма не начнёт получаться сама.</p>
       <div class="rule">Im Nebensatz steht das Verb <span class="de">am Ende</span>: Ich bin müde, weil ich schlecht geschlafen <span class="de">habe</span>.</div>
-      <p class="tr" style="margin-top:-4px">В придаточном предложении спрягаемый глагол стоит в самом конце: Я устал, потому что плохо спал.</p>
+      <p class="tr">В придаточном предложении спрягаемый глагол стоит в самом конце: Я устал, потому что плохо спал.</p>
       <p>Komma, dann das Wort für den Nebensatz (weil, dass, wenn …), dann das Subjekt. Das konjugierte Verb geht ganz ans Ende.</p>
       <p class="tr">Запятая, потом союз (weil, dass, wenn …), потом подлежащее. Спрягаемый глагол уходит в самый конец.</p>
       <div class="tbl">
@@ -334,10 +369,10 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Steht der Nebensatz am Anfang, kommt danach sofort das Verb: Verb, Verb.</p>
+      <p>Steht der Nebensatz am Anfang, kommt danach sofort das Verb: Verb, Verb.</p>
       <p class="tr">Если придаточное стоит первым, сразу после него идёт глагол главного: «глагол, глагол».</p>
       <div class="ex" data-say="Wenn ich Zeit habe, rufe ich meine Mutter an."><span class="de">Wenn ich Zeit habe, rufe ich meine Mutter an.</span><span class="tr">Когда у меня есть время, я звоню маме.</span><div class="note">Der ganze Nebensatz ist Position 1. Deshalb steht rufe auf Position 2: habe, rufe.<span class="tr">Всё придаточное — это 1-е место. Поэтому rufe на 2-м месте: habe, rufe.</span></div></div>
-      <p style="margin-top:14px">Zwei Verben im Nebensatz: Das konjugierte Verb steht ganz am Ende. Trennbare Verben bleiben zusammen.</p>
+      <p>Zwei Verben im Nebensatz: Das konjugierte Verb steht ganz am Ende. Trennbare Verben bleiben zusammen.</p>
       <p class="tr">Два глагола в придаточном: спрягаемый — в самом конце. Глаголы с отделяемой приставкой пишутся слитно.</p>
       <div class="ex" data-say="Ich weiß nicht, ob ich morgen kommen kann."><span class="de">Ich weiß nicht, ob ich morgen kommen kann.</span><span class="tr">Я не знаю, смогу ли я завтра прийти.</span><div class="note">kann ist konjugiert, deshalb steht es ganz am Ende, kommen direkt davor.<span class="tr">kann — спрягаемый глагол, поэтому он в самом конце, kommen прямо перед ним.</span></div></div>
       <div class="ex" data-say="Ich bin froh, wenn meine Mutter anruft."><span class="de">Ich bin froh, wenn meine Mutter anruft.</span><span class="tr">Я рад, когда мама звонит.</span><div class="note">anrufen: im Hauptsatz „ruft … an“, im Nebensatz zusammen: anruft.<span class="tr">anrufen: в главном «ruft … an», в придаточном слитно: anruft.</span></div></div>
@@ -545,7 +580,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
       <div data-v="alltag">
-        <p class="fb" style="margin-bottom:4px">Im Deutschkurs</p>
+        <p class="fb">Im Deutschkurs</p>
         <div class="ex" data-say="Warum warst du gestern nicht im Kurs?"><span>– Warum warst du gestern nicht im Kurs?</span><span class="tr">– Почему тебя вчера не было на курсе?</span><div class="note">Frage im Präteritum: warst = sein in der Vergangenheit.<span class="tr">Вопрос в Präteritum: warst — прошедшее от sein.</span></div></div>
         <div class="ex" data-say="Ich bin nicht gekommen, weil mein Sohn krank war." data-voice="m"><span class="de">– Ich bin nicht gekommen, weil mein Sohn krank war.</span><span class="tr">– Я не пришёл, потому что мой сын болел.</span><div class="note">Ganzer Satz auf „Warum?“: …, weil mein Sohn krank war. war steht am Ende.<span class="tr">Отвечаем целым предложением: …, weil mein Sohn krank war. war в конце.</span></div></div>
         <div class="ex" data-say="Oh! Ich hoffe, dass es ihm jetzt besser geht."><span>– Oh! Ich hoffe, dass es ihm jetzt besser geht.</span><span class="tr">– Ох! Надеюсь, ему сейчас лучше.</span><div class="note">Es geht ihm besser: ihm ist Dativ. Im Nebensatz steht geht am Ende.<span class="tr">Es geht ihm besser: ihm — Dativ. В придаточном geht в конце.</span></div></div>
@@ -554,7 +589,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
         <div class="ex" data-say="Super! Obwohl ich müde bin, mache ich sie heute noch." data-voice="m"><span class="de">– Super! Obwohl ich müde bin, mache ich sie heute noch.</span><span class="tr">– Супер! Хоть я и устал, сделаю её ещё сегодня.</span><div class="note">Obwohl-Satz am Anfang: bin, mache — Verb, Verb. sie = die Hausaufgaben.<span class="tr">Придаточное с obwohl в начале: bin, mache. sie = die Hausaufgaben.</span></div></div>
       </div>
       <div data-v="it">
-        <p class="fb" style="margin-bottom:4px">Im Daily</p>
+        <p class="fb">Im Daily</p>
         <div class="ex" data-say="Gibt es Probleme mit dem Ticket?"><span>– Gibt es Probleme mit dem Ticket?</span><span class="tr">– Есть проблемы с тикетом?</span><div class="note">Es gibt + Akkusativ: Gibt es Probleme?<span class="tr">Es gibt + Akkusativ: есть ли проблемы?</span></div></div>
         <div class="ex" data-say="Ja. Ich weiß noch nicht, warum der Test fehlschlägt." data-voice="m"><span class="de">– Ja. Ich weiß noch nicht, warum der Test fehlschlägt.</span><span class="tr">– Да. Я ещё не знаю, почему падает тест.</span><div class="note">Indirekte Frage mit warum: Das Verb steht am Ende. fehlschlagen ist trennbar, im Nebensatz zusammen: fehlschlägt.<span class="tr">Косвенный вопрос с warum: глагол в конце. fehlschlagen — с отделяемой приставкой, в придаточном слитно.</span></div></div>
         <div class="ex" data-say="Wenn du Hilfe brauchst, schreib mir einfach."><span>– Wenn du Hilfe brauchst, schreib mir einfach.</span><span class="tr">– Если нужна помощь, просто напиши мне.</span><div class="note">Nebensatz am Anfang, dann der Imperativ: schreib!<span class="tr">Придаточное в начале, потом повелительное наклонение: schreib!</span></div></div>
@@ -570,15 +605,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">23 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">23 заданий в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">23 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">23 заданий в 5 частях. Выберите правильный ответ.</p>
       <div data-v="alltag"><div id="tasks-gamma-nebensatz-alltag"></div><p class="score" id="score-tasks-gamma-nebensatz-alltag"></p></div>
       <div data-v="it"><div id="tasks-gamma-nebensatz-it"></div><p class="score" id="score-tasks-gamma-nebensatz-it"></p></div>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div data-v="alltag"><div id="build-gamma-nebensatz-alltag"></div><p class="score" id="score-build-gamma-nebensatz-alltag"></p></div>
       <div data-v="it"><div id="build-gamma-nebensatz-it"></div><p class="score" id="score-build-gamma-nebensatz-it"></p></div>
     </details>
@@ -603,7 +638,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="gamma-passiv" data-show="alltag">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
+      <div class="meta"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
       <h1>Sprachgamma: Passiv — werden + Partizip</h1>
       <div class="trsw vsw" role="group" aria-label="Wortschatz">Wortschatz: <button type="button" data-set="alltag">Alltag</button><button type="button" data-set="it">IT</button></div>
     </div>
@@ -616,7 +651,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Im Passiv ist wichtig, <span class="de">was passiert</span>, nicht wer es macht.</p>
       <p class="tr">В пассиве важно, что происходит, а не кто это делает.</p>
       <div class="rule"><span class="de">werden</span> auf Position 2, Partizip ans Ende: Die Heizung wird morgen <span class="de">repariert</span>.</div>
-      <p class="tr" style="margin-top:-4px">Отопление починят завтра.</p>
+      <p class="tr">Отопление починят завтра.</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Zeit</th><th>Form</th><th>Beispiel</th></tr></thead>
@@ -628,7 +663,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">werden in allen Personen — genau das üben die Gammas:</p>
+      <p>werden in allen Personen — genau das üben die Gammas:</p>
       <p class="tr">werden во всех лицах — именно это тренируют гаммы:</p>
       <div class="tbl">
         <table>
@@ -643,11 +678,11 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Wer macht es? von + Dativ. Oft sagt man es gar nicht.</p>
+      <p>Wer macht es? von + Dativ. Oft sagt man es gar nicht.</p>
       <p class="tr">Кто это делает? von + Dativ. Часто это вообще не говорят.</p>
       <div class="ex" data-say="Ich wurde gestern vom Arzt untersucht."><span class="de">Ich wurde gestern vom Arzt untersucht.</span><span class="tr">Вчера меня осмотрел врач.</span><div class="note">vom = von dem. Der Arzt macht es, aber wichtig bin ich: Ich wurde untersucht.<span class="tr">vom = von dem. Делает врач, но в центре — я: меня осмотрели.</span></div></div>
       <div class="ex" data-say="Der Code wird vor dem Release getestet."><span class="de">Der Code wird vor dem Release getestet.</span><span class="tr">Код тестируют перед релизом.</span><div class="note">Am häufigsten steht im Passiv eine Sache: der Code, die Heizung, das Paket. Wer testet? Nicht wichtig.<span class="tr">Чаще всего в пассиве — вещь: код, отопление, посылка. Кто тестирует — неважно.</span></div></div>
-      <p style="margin-top:14px">Im Perfekt heißt es <span class="de">worden</span>, nicht geworden. geworden = стать: Ich bin Programmierer geworden.</p>
+      <p>Im Perfekt heißt es <span class="de">worden</span>, nicht geworden. geworden = стать: Ich bin Programmierer geworden.</p>
       <p class="tr">В Perfekt пассива — worden, не geworden. geworden значит «стал»: Ich bin Programmierer geworden — я стал программистом.</p>
     </details>
     <details class="sec">
@@ -831,7 +866,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
       <div data-v="alltag">
-        <p class="fb" style="margin-bottom:4px">Anruf bei der Hausverwaltung</p>
+        <p class="fb">Anruf bei der Hausverwaltung</p>
         <div class="ex" data-say="Guten Tag! Wann wird meine Heizung repariert?"><span>– Guten Tag! Wann wird meine Heizung repariert?</span><span class="tr">– Здравствуйте! Когда починят моё отопление?</span><div class="note">Passiv Präsens: wird … repariert. Wer repariert? Nicht wichtig.<span class="tr">Пассив, настоящее: wird … repariert. Кто чинит — неважно.</span></div></div>
         <div class="ex" data-say="Der Auftrag wurde schon gestern weitergegeben." data-voice="m"><span class="de">– Der Auftrag wurde schon gestern weitergegeben.</span><span class="tr">– Заявку передали ещё вчера.</span><div class="note">Passiv Präteritum: wurde … weitergegeben.<span class="tr">Пассив, Präteritum: wurde … weitergegeben.</span></div></div>
         <div class="ex" data-say="Aber ich bin nicht informiert worden."><span>– Aber ich bin nicht informiert worden.</span><span class="tr">– Но меня не предупредили.</span><div class="note">Passiv Perfekt: bin … worden. nicht steht vor dem Partizip.<span class="tr">Пассив, Perfekt: bin … worden. nicht перед Partizip.</span></div></div>
@@ -840,7 +875,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
         <div class="ex" data-say="Ja. Sie werden heute noch angerufen." data-voice="m"><span class="de">– Ja. Sie werden heute noch angerufen.</span><span class="tr">– Да. Вам сегодня же позвонят.</span><div class="note">Sie werden angerufen = man ruft Sie an.<span class="tr">Sie werden angerufen = вам позвонят.</span></div></div>
       </div>
       <div data-v="it">
-        <p class="fb" style="margin-bottom:4px">Nach dem Release</p>
+        <p class="fb">Nach dem Release</p>
         <div class="ex" data-say="Ist das Update schon installiert worden?"><span>– Ist das Update schon installiert worden?</span><span class="tr">– Обновление уже установлено?</span><div class="note">Ja/Nein-Frage im Passiv Perfekt: Ist … installiert worden?<span class="tr">Вопрос «да/нет» в Perfekt пассива: Ist … installiert worden?</span></div></div>
         <div class="ex" data-say="Ja, es wurde heute Nacht automatisch installiert." data-voice="m"><span class="de">– Ja, es wurde heute Nacht automatisch installiert.</span><span class="tr">– Да, его автоматически установили этой ночью.</span><div class="note">Passiv Präteritum: wurde … installiert.<span class="tr">Пассив, Präteritum: wurde … installiert.</span></div></div>
         <div class="ex" data-say="Und wurden die Tests vorher ausgeführt?"><span>– Und wurden die Tests vorher ausgeführt?</span><span class="tr">– А тесты перед этим запускали?</span><div class="note">die Tests = Plural → wurden.<span class="tr">die Tests — мн. ч. → wurden.</span></div></div>
@@ -856,15 +891,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">22 заданий в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">22 заданий в 5 частях. Выберите правильный ответ.</p>
       <div data-v="alltag"><div id="tasks-gamma-passiv-alltag"></div><p class="score" id="score-tasks-gamma-passiv-alltag"></p></div>
       <div data-v="it"><div id="tasks-gamma-passiv-it"></div><p class="score" id="score-tasks-gamma-passiv-it"></p></div>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div data-v="alltag"><div id="build-gamma-passiv-alltag"></div><p class="score" id="score-build-gamma-passiv-alltag"></p></div>
       <div data-v="it"><div id="build-gamma-passiv-it"></div><p class="score" id="score-build-gamma-passiv-it"></p></div>
     </details>
@@ -889,7 +924,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="gamma-konjunktiv" data-show="alltag">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
+      <div class="meta"><span class="lv">B1–B2</span>Sprachgamma · Alltag und IT, 12.12.</div>
       <h1>Sprachgamma: Konjunktiv II — hätte, wäre, würde</h1>
       <div class="trsw vsw" role="group" aria-label="Wortschatz">Wortschatz: <button type="button" data-set="alltag">Alltag</button><button type="button" data-set="it">IT</button></div>
     </div>
@@ -902,7 +937,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Mit dem <span class="de">Konjunktiv II</span> sprechen wir über Wünsche, Ratschläge, höfliche Bitten und über Dinge, die nicht real sind.</p>
       <p class="tr">Konjunktiv II — это «бы»: желания, советы, вежливые просьбы и то, чего на самом деле нет.</p>
       <div class="rule">Wenn ich mehr Zeit <span class="de">hätte</span>, <span class="de">würde</span> ich mehr Sport machen.</div>
-      <p class="tr" style="margin-top:-4px">Если бы у меня было больше времени, я бы больше занимался спортом.</p>
+      <p class="tr">Если бы у меня было больше времени, я бы больше занимался спортом.</p>
       <p>haben, sein und die Modalverben haben eine eigene Form. Alle anderen Verben: würde + Infinitiv.</p>
       <p class="tr">У haben, sein и модальных глаголов своя форма. Все остальные глаголы: würde + инфинитив.</p>
       <div class="tbl">
@@ -918,12 +953,12 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Anker: Konjunktiv II hat fast immer Umlaut: hatte → <span class="de">hätte</span>, war → <span class="de">wäre</span>, wurde → <span class="de">würde</span>. sollen ist eine Ausnahme: sollte (ohne Umlaut).</p>
+      <p>Anker: Konjunktiv II hat fast immer Umlaut: hatte → <span class="de">hätte</span>, war → <span class="de">wäre</span>, wurde → <span class="de">würde</span>. sollen ist eine Ausnahme: sollte (ohne Umlaut).</p>
       <p class="tr">Якорь: в Konjunktiv II почти всегда умлаут: hatte → hätte, war → wäre, wurde → würde. Исключение — sollen: sollte, без умлаута.</p>
       <div class="ex" data-say="Ich hätte gern einen Termin."><span class="de">Ich hätte gern einen Termin.</span><span class="tr">Я хотел бы записаться на приём.</span><div class="note">Höflich: Ich hätte gern … = Ich möchte …<span class="tr">Вежливо: Ich hätte gern … = Ich möchte …</span></div></div>
       <div class="ex" data-say="Könnten Sie das bitte wiederholen?"><span class="de">Könnten Sie das bitte wiederholen?</span><span class="tr">Не могли бы вы повторить?</span><div class="note">Eine höfliche Bitte: Könnten Sie …? Würden Sie …?<span class="tr">Вежливая просьба: Könnten Sie …? Würden Sie …?</span></div></div>
       <div class="ex" data-say="Du solltest mehr schlafen."><span class="de">Du solltest mehr schlafen.</span><span class="tr">Тебе стоило бы больше спать.</span><div class="note">Ein Rat: sollte + Infinitiv.<span class="tr">Совет: sollte + инфинитив.</span></div></div>
-      <p style="margin-top:14px">Vergangenheit (B2): hätte oder wäre + Partizip. Wie im Perfekt: kommen → wäre gekommen, machen → hätte gemacht.</p>
+      <p>Vergangenheit (B2): hätte oder wäre + Partizip. Wie im Perfekt: kommen → wäre gekommen, machen → hätte gemacht.</p>
       <p class="tr">Прошедшее (B2): hätte или wäre + Partizip. Как в Perfekt: kommen → wäre gekommen, machen → hätte gemacht.</p>
       <div class="ex" data-say="Wenn ich das gewusst hätte, wäre ich früher gekommen."><span class="de">Wenn ich das gewusst hätte, wäre ich früher gekommen.</span><span class="tr">Если бы я это знал, я бы пришёл раньше.</span><div class="note">Ich habe es nicht gewusst, deshalb bin ich spät gekommen. Das ist leider real.<span class="tr">Я этого не знал, поэтому пришёл поздно. Это, к сожалению, реальность.</span></div></div>
     </details>
@@ -1130,7 +1165,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
       <div data-v="alltag">
-        <p class="fb" style="margin-bottom:4px">Am Telefon mit einer Freundin</p>
+        <p class="fb">Am Telefon mit einer Freundin</p>
         <div class="ex" data-say="Kommst du heute Abend mit ins Kino?"><span>– Kommst du heute Abend mit ins Kino?</span><span class="tr">– Пойдёшь сегодня вечером со мной в кино?</span><div class="note">mitkommen ist trennbar: Kommst du … mit?<span class="tr">mitkommen — с отделяемой приставкой: Kommst du … mit?</span></div></div>
         <div class="ex" data-say="Ich würde gern mitkommen, aber ich muss morgen früh arbeiten." data-voice="m"><span class="de">– Ich würde gern mitkommen, aber ich muss morgen früh arbeiten.</span><span class="tr">– Я бы с удовольствием, но мне завтра рано на работу.</span><div class="note">Höflich Nein sagen: Ich würde gern …, aber …<span class="tr">Вежливо отказать: Ich würde gern …, aber …</span></div></div>
         <div class="ex" data-say="Schade! Könntest du nicht später anfangen?"><span>– Schade! Könntest du nicht später anfangen?</span><span class="tr">– Жаль! А ты не мог бы начать попозже?</span><div class="note">Höfliche Frage mit könntest.<span class="tr">Вежливый вопрос с könntest.</span></div></div>
@@ -1139,7 +1174,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
         <div class="ex" data-say="Stimmt. Wenn ich das früher gewusst hätte, hätte ich mir den Tag freigenommen." data-voice="m"><span class="de">– Stimmt. Wenn ich das früher gewusst hätte, hätte ich mir den Tag freigenommen.</span><span class="tr">– Верно. Если бы я знал раньше, я бы взял выходной.</span><div class="note">Vergangenheit: hätte … gewusst, hätte … freigenommen. Es ist zu spät.<span class="tr">Прошедшее: hätte … gewusst, hätte … freigenommen. Уже поздно.</span></div></div>
       </div>
       <div data-v="it">
-        <p class="fb" style="margin-bottom:4px">In der Retrospektive</p>
+        <p class="fb">In der Retrospektive</p>
         <div class="ex" data-say="Was würdest du im nächsten Sprint anders machen?"><span>– Was würdest du im nächsten Sprint anders machen?</span><span class="tr">– Что бы ты сделал по-другому в следующем спринте?</span><div class="note">würdest + Infinitiv am Ende: anders machen.<span class="tr">würdest + инфинитив в конце: anders machen.</span></div></div>
         <div class="ex" data-say="Ich würde früher Tests schreiben. Dann hätten wir weniger Bugs." data-voice="m"><span class="de">– Ich würde früher Tests schreiben. Dann hätten wir weniger Bugs.</span><span class="tr">– Я бы раньше писал тесты. Тогда у нас было бы меньше багов.</span><div class="note">Nach dann: Verb auf Position 2 — hätten wir.<span class="tr">После dann глагол на 2-м месте: hätten wir.</span></div></div>
         <div class="ex" data-say="Gute Idee. Was könnten wir noch verbessern?"><span>– Gute Idee. Was könnten wir noch verbessern?</span><span class="tr">– Хорошая идея. Что ещё мы могли бы улучшить?</span><div class="note">könnten + Infinitiv am Ende.<span class="tr">könnten + инфинитив в конце.</span></div></div>
@@ -1155,15 +1190,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">22 заданий в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">22 заданий в 5 частях. Выберите правильный ответ.</p>
       <div data-v="alltag"><div id="tasks-gamma-konjunktiv-alltag"></div><p class="score" id="score-tasks-gamma-konjunktiv-alltag"></p></div>
       <div data-v="it"><div id="tasks-gamma-konjunktiv-it"></div><p class="score" id="score-tasks-gamma-konjunktiv-it"></p></div>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div data-v="alltag"><div id="build-gamma-konjunktiv-alltag"></div><p class="score" id="score-build-gamma-konjunktiv-alltag"></p></div>
       <div data-v="it"><div id="build-gamma-konjunktiv-it"></div><p class="score" id="score-build-gamma-konjunktiv-it"></p></div>
     </details>
@@ -1188,7 +1223,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="wo-wohin">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 11.12.</div>
+      <div class="meta"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 11.12.</div>
       <h1>Wo? oder Wohin? Dativ oder Akkusativ</h1>
     </div>
 
@@ -1200,7 +1235,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Mit <b>Wo?</b> fragen wir nach dem Ort: Etwas ist schon da und bewegt sich nicht. Mit <b>Wohin?</b> fragen wir nach der Richtung: Etwas bewegt sich.</p>
       <p class="tr">Wo? — где? Предмет уже на месте и не движется. Wohin? — куда? Предмет движется: его кладут, ставят, вешают.</p>
       <div class="rule"><b>Wo?</b> → Dativ: Das Buch liegt auf <span class="m"><b>dem</b> Tisch</span>.<br><b>Wohin?</b> → Akkusativ: Ich lege das Buch auf <span class="m"><b>den</b> Tisch</span>.</div>
-      <p class="tr" style="margin-top:-4px">Книга лежит на столе. Я кладу книгу на стол.</p>
+      <p class="tr">Книга лежит на столе. Я кладу книгу на стол.</p>
       <p>Für Wo? und Wohin? gibt es Verben-Paare:</p>
       <p class="tr">Для «где» и «куда» в немецком есть пары глаголов:</p>
       <div class="tbl">
@@ -1214,7 +1249,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Diese Präpositionen haben Dativ oder Akkusativ: <span class="de">in, an, auf, über, unter, vor, hinter, neben, zwischen</span>.</p>
+      <p>Diese Präpositionen haben Dativ oder Akkusativ: <span class="de">in, an, auf, über, unter, vor, hinter, neben, zwischen</span>.</p>
       <p class="tr">Эти предлоги бывают и с Dativ, и с Akkusativ: in (в), an (у, на стене), auf (на), über (над), unter (под), vor (перед), hinter (за), neben (рядом), zwischen (между).</p>
       <div class="tbl">
         <table>
@@ -1227,7 +1262,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Kurzformen: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.</p>
+      <p>Kurzformen: in dem = <b>im</b>, an dem = <b>am</b>, in das = <b>ins</b>, an das = <b>ans</b>.</p>
       <p class="tr">Слитные формы: in dem = im, an dem = am, in das = ins, an das = ans.</p>
       <div class="ex" data-say="Ich bin im Zimmer."><span>– Wo bist du?</span><span class="de">– Ich bin im Zimmer.</span><span class="tr">– Где ты? – Я в комнате.</span><div class="note">Wo? → Dativ: in dem Zimmer = im Zimmer. Aber: Ich gehe ins Zimmer (Wohin? → in das).<span class="tr">Где? → Dativ: im Zimmer. Но «иду в комнату» — ins Zimmer (куда? → in das).</span></div></div>
     </details>
@@ -1267,14 +1302,14 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Der Umzug</p>
+      <p class="fb">Der Umzug</p>
       <div class="ex" data-say="Wohin stellen wir das Sofa?"><span>– Wohin stellen wir das Sofa?</span><span class="tr">– Куда поставим диван?</span><div class="note">Wohin? + stellen → Akkusativ.<span class="tr">Куда? + stellen → Akkusativ.</span></div></div>
       <div class="ex" data-say="Wir stellen das Sofa an die Wand." data-voice="m"><span class="de">– Wir stellen das Sofa an die Wand.</span><span class="tr">– Поставим диван к стене.</span><div class="note">die Wand → an <b>die</b> Wand (Akkusativ).<span class="tr">die Wand → an die Wand (Akkusativ).</span></div></div>
       <div class="ex" data-say="Und das Bild?"><span>– Und das Bild?</span><span class="tr">– А картину?</span><div class="note">Kurze Frage: Man versteht sie aus dem Gespräch.<span class="tr">Короткий вопрос, понятно из разговора.</span></div></div>
       <div class="ex" data-say="Das Bild hängen wir über das Sofa." data-voice="m"><span class="de">– Das Bild hängen wir über das Sofa.</span><span class="tr">– Картину повесим над диваном.</span><div class="note">Wohin? → über <b>das</b> Sofa. Das Objekt steht hier auf Position 1, das Verb auf Position 2.<span class="tr">Куда? → über das Sofa. Здесь дополнение на 1-м месте, глагол на 2-м.</span></div></div>
       <div class="ex" data-say="Wo sind meine Schlüssel?"><span>– Wo sind meine Schlüssel?</span><span class="tr">– Где мои ключи?</span><div class="note">Wo? → Antwort mit Dativ.<span class="tr">Где? → ответ с Dativ.</span></div></div>
       <div class="ex" data-say="Sie liegen auf dem Tisch, neben dem Handy." data-voice="m"><span class="de">– Sie liegen auf dem Tisch, neben dem Handy.</span><span class="tr">– Они лежат на столе, рядом с телефоном.</span><div class="note">Zweimal Dativ: auf <b>dem</b> Tisch, neben <b>dem</b> Handy.<span class="tr">Два раза Dativ: auf dem Tisch, neben dem Handy.</span></div></div>
-      <p class="fb" style="margin:18px 0 4px">Wo ist mein Handy?</p>
+      <p class="fb">Wo ist mein Handy?</p>
       <div class="ex" data-say="Wo ist mein Handy?"><span>– Wo ist mein Handy?</span><span class="tr">– Где мой телефон?</span><div class="note">Die typische Frage zu Hause.<span class="tr">Типичный вопрос дома.</span></div></div>
       <div class="ex" data-say="Liegt es nicht auf dem Sofa?" data-voice="m"><span class="de">– Liegt es nicht auf dem Sofa?</span><span class="tr">– Он не на диване?</span><div class="note">das Handy = es. auf <b>dem</b> Sofa (Wo? → Dativ).<span class="tr">das Handy = es. auf dem Sofa (где? → Dativ).</span></div></div>
       <div class="ex" data-say="Nein, da ist es nicht."><span>– Nein, da ist es nicht.</span><span class="tr">– Нет, там его нет.</span><div class="note">da = dort.<span class="tr">da — там.</span></div></div>
@@ -1288,15 +1323,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">22 задания в 5 частях. Выберите правильный ответ.</p>
       <div id="tasks-wo-wohin"></div>
       <p class="score" id="score-tasks-wo-wohin"></p>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Соберите предложение: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Bauen Sie den Satz. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Соберите предложение: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div id="build-wo-wohin"></div>
       <p class="score" id="score-build-wo-wohin"></p>
     </details>
@@ -1321,7 +1356,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="perfekt-sein">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs</div>
+      <div class="meta"><span class="lv">A2.1</span>Grammatik · Integrationskurs</div>
       <h1>Perfekt mit sein: Ich bin gefahren</h1>
     </div>
 
@@ -1333,7 +1368,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Die meisten Verben bilden das <span class="de">Perfekt</span> mit <span class="de">haben</span>. Aber einige wichtige Verben nehmen <span class="de">sein</span>.</p>
       <p class="tr">Большинство глаголов образуют Perfekt с haben. Но несколько важных глаголов берут sein.</p>
       <div class="rule"><span class="de">sein</span> auf Position 2, Partizip ans Ende: Ich bin gestern nach Berlin <span class="de">gefahren</span>.</div>
-      <p class="tr" style="margin-top:-4px">Я вчера ездил в Берлин.</p>
+      <p class="tr">Я вчера ездил в Берлин.</p>
       <p>Wann nehmen wir <span class="de">sein</span>?</p>
       <p class="tr">Когда нужен sein?</p>
       <div class="tbl">
@@ -1347,7 +1382,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
         </table>
       </div>
       <p class="tr">Движение из точки А в точку Б; изменение состояния (проснулся, встал, уснул); и исключения, которые просто запоминаем: bleiben, sein, passieren.</p>
-      <p style="margin-top:14px"><span class="de">sein</span> ändert sich: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. Das Partizip bleibt immer gleich.</p>
+      <p><span class="de">sein</span> ändert sich: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. Das Partizip bleibt immer gleich.</p>
       <p class="tr">sein меняется по лицам: ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind. А Partizip всегда один и тот же.</p>
       <div class="tbl">
         <table>
@@ -1360,11 +1395,11 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">haben oder sein? Fragen Sie: Gibt es eine Bewegung von A nach B?</p>
+      <p>haben oder sein? Fragen Sie: Gibt es eine Bewegung von A nach B?</p>
       <p class="tr">haben или sein? Спросите себя: есть движение из А в Б?</p>
       <div class="ex" data-say="Ich habe eine Pizza gegessen."><span class="de">Ich habe eine Pizza gegessen.</span><span class="tr">Я съел пиццу.</span><div class="note">Keine Bewegung → haben.<span class="tr">Движения нет → haben.</span></div></div>
       <div class="ex" data-say="Ich bin in die Stadt gefahren."><span class="de">Ich bin in die Stadt gefahren.</span><span class="tr">Я поехал в город.</span><div class="note">Von zu Hause in die Stadt: Bewegung → sein.<span class="tr">Из дома в город: движение есть → sein.</span></div></div>
-      <p style="margin-top:14px">So bildet man das Partizip:</p>
+      <p>So bildet man das Partizip:</p>
       <p class="tr">Как образовать Partizip:</p>
       <div class="tbl">
         <table>
@@ -1378,7 +1413,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Die typische Frage:</p>
+      <p>Die typische Frage:</p>
       <p class="tr">Типичный вопрос:</p>
       <div class="ex" data-say="Ich bin gestern zum Arzt gefahren."><span>– Wohin sind Sie gestern gefahren?</span><span class="de">– Ich bin gestern zum Arzt gefahren.</span><span class="tr">– Куда вы вчера ездили? – Вчера я ездил к врачу.</span><div class="note">Wohin? = Bewegung, also sein. Antworten Sie mit einem ganzen Satz.<span class="tr">Wohin? — это движение, значит sein. Отвечаем целым предложением.</span></div></div>
     </details>
@@ -1418,14 +1453,14 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Montag, im Deutschkurs</p>
+      <p class="fb">Montag, im Deutschkurs</p>
       <div class="ex" data-say="Hallo! Was hast du am Wochenende gemacht?"><span>– Hallo! Was hast du am Wochenende gemacht?</span><span class="tr">– Привет! Что ты делал на выходных?</span><div class="note">machen → gemacht, mit haben.<span class="tr">machen → gemacht, с haben.</span></div></div>
       <div class="ex" data-say="Ich bin mit meiner Familie nach Hamburg gefahren." data-voice="m"><span class="de">– Ich bin mit meiner Familie nach Hamburg gefahren.</span><span class="tr">– Я ездил с семьёй в Гамбург.</span><div class="note">Bewegung nach Hamburg → bin gefahren.<span class="tr">Движение в Гамбург → bin gefahren.</span></div></div>
       <div class="ex" data-say="Toll! Wie lange seid ihr geblieben?"><span>– Toll! Wie lange seid ihr geblieben?</span><span class="tr">– Здорово! Сколько вы там пробыли?</span><div class="note">ihr → <b>seid</b>. bleiben → geblieben.<span class="tr">ihr → seid. bleiben → geblieben.</span></div></div>
       <div class="ex" data-say="Zwei Tage. Am Sonntag sind wir zurückgekommen." data-voice="m"><span class="de">– Zwei Tage. Am Sonntag sind wir zurückgekommen.</span><span class="tr">– Два дня. В воскресенье мы вернулись.</span><div class="note">Am Sonntag ist Position 1, sind Position 2, dann wir. zurückkommen: zurück + ge + kommen.<span class="tr">Am Sonntag на 1-м месте, sind на 2-м, потом wir. zurückkommen: zurück + ge + kommen.</span></div></div>
       <div class="ex" data-say="Ich bin zu Hause geblieben und habe gelernt."><span>– Ich bin zu Hause geblieben und habe gelernt.</span><span class="tr">– А я осталась дома и учила.</span><div class="note">Zwei Verben, zwei Hilfsverben: bin geblieben, habe gelernt.<span class="tr">Два глагола — два вспомогательных: bin geblieben, habe gelernt.</span></div></div>
       <div class="ex" data-say="Oh! Du bist aber fleißig!" data-voice="m"><span class="de">– Oh! Du bist aber fleißig!</span><span class="tr">– О! Какая ты старательная!</span><div class="note">fleißig = man lernt und arbeitet viel.<span class="tr">fleißig — старательный, прилежный.</span></div></div>
-      <p class="fb" style="margin:18px 0 4px">Am Telefon</p>
+      <p class="fb">Am Telefon</p>
       <div class="ex" data-say="Wann bist du in Berlin angekommen?"><span>– Wann bist du in Berlin angekommen?</span><span class="tr">– Когда ты приехал в Берлин?</span><div class="note">ankommen: an + ge + kommen = angekommen.<span class="tr">ankommen: an + ge + kommen = angekommen.</span></div></div>
       <div class="ex" data-say="Gestern Abend. Der Zug ist zu spät gekommen." data-voice="m"><span class="de">– Gestern Abend. Der Zug ist zu spät gekommen.</span><span class="tr">– Вчера вечером. Поезд опоздал.</span><div class="note">der Zug = er → <b>ist</b>.<span class="tr">der Zug = er → ist.</span></div></div>
       <div class="ex" data-say="Oh nein! Und wie bist du zum Hotel gekommen?"><span>– Oh nein! Und wie bist du zum Hotel gekommen?</span><span class="tr">– О нет! А как ты добрался до гостиницы?</span><div class="note">Wie bist du … gekommen? = Mit Bus, Taxi oder zu Fuß?<span class="tr">Wie bist du … gekommen? — как добрался: на автобусе, на такси или пешком?</span></div></div>
@@ -1439,15 +1474,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">24 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">24 задания в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">24 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">24 задания в 5 частях. Выберите правильный ответ.</p>
       <div id="tasks-perfekt-sein"></div>
       <p class="score" id="score-tasks-perfekt-sein"></p>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz im Perfekt. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Соберите предложение в Perfekt: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Bauen Sie den Satz im Perfekt. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Соберите предложение в Perfekt: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div id="build-perfekt-sein"></div>
       <p class="score" id="score-build-perfekt-sein"></p>
     </details>
@@ -1472,7 +1507,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="perfekt-haben">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 08.12.</div>
+      <div class="meta"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 08.12.</div>
       <h1>Perfekt mit haben: Ich habe gemacht</h1>
     </div>
 
@@ -1484,7 +1519,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Mit dem <span class="de">Perfekt</span> sprechen wir über die Vergangenheit: gestern, letzte Woche, letztes Jahr. Im Gespräch benutzt man fast immer das Perfekt.</p>
       <p class="tr">Perfekt — прошедшее время для разговора: вчера, на прошлой неделе, в прошлом году. В устной речи почти всегда используют именно Perfekt.</p>
       <div class="rule"><span class="de">haben</span> auf Position 2, Partizip ans Ende: Ich habe meine Hausaufgaben <span class="de">gemacht</span>.</div>
-      <p class="tr" style="margin-top:-4px">Я сделал домашнее задание.</p>
+      <p class="tr">Я сделал домашнее задание.</p>
       <p><span class="de">haben</span> ändert sich: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben. Das Partizip bleibt immer gleich.</p>
       <p class="tr">haben меняется по лицам: ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben. А Partizip всегда один и тот же.</p>
       <div class="tbl">
@@ -1498,7 +1533,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">So bildet man das Partizip:</p>
+      <p>So bildet man das Partizip:</p>
       <p class="tr">Как образовать Partizip:</p>
       <div class="tbl">
         <table>
@@ -1513,7 +1548,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Die typische Frage im Perfekt:</p>
+      <p>Die typische Frage im Perfekt:</p>
       <p class="tr">Типичный вопрос в Perfekt:</p>
       <div class="ex" data-say="Ich habe gestern Deutsch gelernt."><span>– Was haben Sie gestern gemacht?</span><span class="de">– Ich habe gestern Deutsch gelernt.</span><span class="tr">– Что вы делали вчера? – Вчера я учил немецкий.</span><div class="note">Auch in der Frage: haben auf Position 2, das Partizip am Ende. Antworten Sie mit einem ganzen Satz.<span class="tr">И в вопросе haben на втором месте, Partizip в конце. Отвечаем целым предложением.</span></div></div>
     </details>
@@ -1553,14 +1588,14 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Montag, bei der Arbeit</p>
+      <p class="fb">Montag, bei der Arbeit</p>
       <div class="ex" data-say="Hallo! Was haben Sie am Wochenende gemacht?"><span>– Hallo! Was haben Sie am Wochenende gemacht?</span><span class="tr">– Привет! Что вы делали на выходных?</span><div class="note">Die typische Frage im Perfekt: Was haben Sie … gemacht?<span class="tr">Типичный вопрос в Perfekt: Was haben Sie … gemacht?</span></div></div>
       <div class="ex" data-say="Am Samstag habe ich eingekauft und die Wohnung geputzt." data-voice="m"><span class="de">– Am Samstag habe ich eingekauft und die Wohnung geputzt.</span><span class="tr">– В субботу я ходил за покупками и убирал квартиру.</span><div class="note">Am Samstag steht auf Position 1, deshalb kommt ich nach habe. Zwei Partizipien: eingekauft und geputzt.<span class="tr">Am Samstag на 1-м месте, поэтому ich идёт после habe. Два Partizip: eingekauft и geputzt.</span></div></div>
       <div class="ex" data-say="Und am Sonntag?"><span>– Und am Sonntag?</span><span class="tr">– А в воскресенье?</span><div class="note">Eine kurze Frage ohne Verb: Man versteht sie aus dem Gespräch.<span class="tr">Короткий вопрос без глагола, понятно из разговора.</span></div></div>
       <div class="ex" data-say="Am Sonntag habe ich lange geschlafen. Dann habe ich mit meiner Familie gekocht." data-voice="m"><span class="de">– Am Sonntag habe ich lange geschlafen. Dann habe ich mit meiner Familie gekocht.</span><span class="tr">– В воскресенье я долго спал. Потом готовил с семьёй.</span><div class="note">schlafen → geschlafen, mit haben. Nach dann steht das Verb auf Position 2: Dann habe ich …<span class="tr">schlafen → geschlafen, с haben. После dann глагол на 2-м месте: Dann habe ich …</span></div></div>
       <div class="ex" data-say="Schön! Ich habe nur für die Prüfung gelernt."><span>– Schön! Ich habe nur für die Prüfung gelernt.</span><span class="tr">– Здорово! А я только готовилась к экзамену.</span><div class="note">nur = nicht mehr. lernen → gelernt.<span class="tr">nur — только. lernen → gelernt.</span></div></div>
       <div class="ex" data-say="Oh! Dann viel Erfolg!" data-voice="m"><span class="de">– Oh! Dann viel Erfolg!</span><span class="tr">– О! Тогда удачи!</span><div class="note">Viel Erfolg! sagt man vor einer Prüfung oder einem wichtigen Termin.<span class="tr">«Удачи!» говорят перед экзаменом или важной встречей.</span></div></div>
-      <p class="fb" style="margin:18px 0 4px">Beim Arzt</p>
+      <p class="fb">Beim Arzt</p>
       <div class="ex" data-say="Was haben Sie heute gegessen?"><span>– Was haben Sie heute gegessen?</span><span class="tr">– Что вы сегодня ели?</span><div class="note">essen → gegessen: unregelmäßig.<span class="tr">essen → gegessen: неправильный глагол.</span></div></div>
       <div class="ex" data-say="Ich habe nichts gegessen. Ich habe nur einen Tee getrunken." data-voice="m"><span class="de">– Ich habe nichts gegessen. Ich habe nur einen Tee getrunken.</span><span class="tr">– Я ничего не ел. Я только выпил чаю.</span><div class="note">nichts = kein Essen. der Tee → einen Tee (Akkusativ). trinken → getrunken.<span class="tr">nichts — ничего. der Tee → einen Tee (Akkusativ). trinken → getrunken.</span></div></div>
       <div class="ex" data-say="Haben Sie schon eine Tablette genommen?"><span>– Haben Sie schon eine Tablette genommen?</span><span class="tr">– Вы уже принимали таблетку?</span><div class="note">Ja/Nein-Frage: Haben steht auf Position 1, das Partizip bleibt am Ende.<span class="tr">Вопрос «да/нет»: Haben на 1-м месте, Partizip всё равно в конце.</span></div></div>
@@ -1574,15 +1609,15 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
     </details>
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">22 задания в 5 частях. Выберите правильный ответ.</p>
       <div id="tasks-perfekt-haben"></div>
       <p class="score" id="score-tasks-perfekt-haben"></p>
     </details>
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz im Perfekt. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Соберите предложение в Perfekt: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
+      <p class="fb">Bauen Sie den Satz im Perfekt. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Соберите предложение в Perfekt: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз.</p>
       <div id="build-perfekt-haben"></div>
       <p class="score" id="score-build-perfekt-haben"></p>
     </details>
@@ -1607,7 +1642,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="weil">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 08.12.</div>
+      <div class="meta"><span class="lv">A2.1</span>Grammatik · Integrationskurs, 08.12.</div>
       <h1>weil: einen Grund nennen</h1>
     </div>
 
@@ -1619,7 +1654,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
       <p>Mit <span class="de">weil</span> nennt man einen Grund. Der Satz mit weil antwortet auf die Frage <span class="de">Warum?</span></p>
       <p class="tr">weil значит «потому что». Предложение с weil называет причину и отвечает на вопрос Warum? (почему?).</p>
       <div class="rule"><span class="de">weil</span> → Verb ans Ende: Ich komme heute nicht, weil ich krank <span class="de">bin</span>.</div>
-      <p class="tr" style="margin-top:-4px">Я сегодня не приду, потому что болею.</p>
+      <p class="tr">Я сегодня не приду, потому что болею.</p>
       <p>Vor <span class="de">weil</span> steht immer ein Komma. Gibt es zwei Verben (mit müssen, können oder im Perfekt), steht das konjugierte Verb ganz am Ende.</p>
       <p class="tr">Перед weil всегда ставится запятая. Если глаголов два (с müssen, können или в Perfekt), в самый конец уходит тот, который изменяется по лицам: muss, kann, habe.</p>
       <div class="tbl">
@@ -1633,7 +1668,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">Auf die Frage <span class="de">Warum?</span> antworten wir mit einem ganzen Satz:</p>
+      <p>Auf die Frage <span class="de">Warum?</span> antworten wir mit einem ganzen Satz:</p>
       <p class="tr">На вопрос Warum? отвечаем целым предложением:</p>
       <div class="ex" data-say="Ich komme später, weil mein Zug Verspätung hat."><span>– Warum kommen Sie später?</span><span class="de">– Ich komme später, weil mein Zug Verspätung hat.</span><span class="tr">– Почему вы придёте позже? – Я приду позже, потому что мой поезд опаздывает.</span><div class="note">Auf Warum? antworten wir mit einem ganzen Satz. Im Gespräch hört man auch nur „Weil …“, aber wir üben den ganzen Satz.<span class="tr">На Warum? отвечаем целым предложением. В разговоре можно услышать и короткое «Weil …», но мы тренируем полное предложение.</span></div></div>
     </details>
@@ -1671,14 +1706,14 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
 
     <details class="sec">
       <summary><h2>Dialoge<span class="tr"> · диалоги</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Beim Arzt</p>
+      <p class="fb">Beim Arzt</p>
       <div class="ex" data-say="Guten Tag! Warum sind Sie heute hier?"><span>– Guten Tag! Warum sind Sie heute hier?</span><span class="tr">– Здравствуйте! Почему вы сегодня здесь?</span><div class="note">Mit Warum? fragt man nach dem Grund. Die Antwort kommt mit weil.<span class="tr">Warum? — вопрос о причине. Отвечаем с weil.</span></div></div>
       <div class="ex" data-say="Ich bin hier, weil ich seit drei Tagen Fieber habe." data-voice="m"><span class="de">– Ich bin hier, weil ich seit drei Tagen Fieber habe.</span><span class="tr">– Я здесь, потому что у меня уже три дня температура.</span><div class="note">seit + Dativ: seit drei <b>Tagen</b>. Fieber haben = Temperatur haben. <b>habe</b> am Ende.<span class="tr">seit + Dativ: seit drei Tagen — уже три дня. Fieber haben — иметь температуру. habe в конце.</span></div></div>
       <div class="ex" data-say="Und warum kommen Sie erst heute?"><span>– Und warum kommen Sie erst heute?</span><span class="tr">– А почему вы пришли только сегодня?</span><div class="note">erst heute = heute und nicht früher.<span class="tr">erst heute — только сегодня, а не раньше.</span></div></div>
       <div class="ex" data-say="Ich komme erst heute, weil ich keinen Termin bekommen habe." data-voice="m"><span class="de">– Ich komme erst heute, weil ich keinen Termin bekommen habe.</span><span class="tr">– Я пришёл только сегодня, потому что не получил запись на приём.</span><div class="note">Perfekt: bekommen <b>habe</b>, habe steht ganz am Ende. der Termin → <b>keinen</b> Termin (Akkusativ).<span class="tr">Perfekt: bekommen habe, habe в самом конце. der Termin → keinen Termin (Akkusativ).</span></div></div>
       <div class="ex" data-say="Gut. Dann schreibe ich Sie eine Woche krank."><span>– Gut. Dann schreibe ich Sie eine Woche krank.</span><span class="tr">– Хорошо. Тогда я выпишу вам больничный на неделю.</span><div class="note">krankschreiben: Der Arzt schreibt Sie krank, dann bekommen Sie eine Krankmeldung für die Arbeit. Nach dann steht das Verb auf Position 2.<span class="tr">krankschreiben — выписать больничный. После dann глагол на 2-м месте: Dann schreibe ich …</span></div></div>
       <div class="ex" data-say="Danke! Das ist gut, weil ich wirklich nicht arbeiten kann." data-voice="m"><span class="de">– Danke! Das ist gut, weil ich wirklich nicht arbeiten kann.</span><span class="tr">– Спасибо! Это хорошо, потому что я правда не могу работать.</span><div class="note">Zwei Verben: arbeiten <b>kann</b>. kann steht ganz am Ende.<span class="tr">Два глагола: arbeiten kann. kann в самом конце.</span></div></div>
-      <p class="fb" style="margin:18px 0 4px">Bei der Arbeit</p>
+      <p class="fb">Bei der Arbeit</p>
       <div class="ex" data-say="Sie sind heute spät! Was ist passiert?"><span>– Sie sind heute spät! Was ist passiert?</span><span class="tr">– Вы сегодня поздно! Что случилось?</span><div class="note">Was ist passiert? ist Perfekt von passieren, mit sein.<span class="tr">Was ist passiert? — Что случилось? Perfekt от passieren образуется с sein.</span></div></div>
       <div class="ex" data-say="Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat." data-voice="m"><span class="de">– Entschuldigung! Ich komme zu spät, weil die S-Bahn heute Verspätung hat.</span><span class="tr">– Извините! Я опоздал, потому что электричка сегодня опаздывает.</span><div class="note">zu spät kommen = nicht pünktlich sein. die S-Bahn = sie, also <b>hat</b> am Ende.<span class="tr">zu spät kommen — опаздывать. die S-Bahn — городская электричка; она = sie, поэтому hat в конце.</span></div></div>
       <div class="ex" data-say="Okay. Und warum haben Sie nicht angerufen?"><span>– Okay. Und warum haben Sie nicht angerufen?</span><span class="tr">– Ладно. А почему вы не позвонили?</span><div class="note">anrufen ist trennbar. Im Perfekt: an<b>ge</b>rufen.<span class="tr">anrufen — с отделяемой приставкой. В Perfekt ge встаёт внутрь: angerufen.</span></div></div>
@@ -1694,16 +1729,16 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
 
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
-      <p class="tr" style="margin-top:0">22 задания в 5 частях. Выберите правильный ответ.</p>
+      <p class="fb">22 Aufgaben in 5 Teilen. Wählen Sie die richtige Antwort.</p>
+      <p class="tr">22 задания в 5 частях. Выберите правильный ответ.</p>
       <div id="tasks-weil"></div>
       <p class="score" id="score-tasks-weil"></p>
     </details>
 
     <details class="sec">
       <summary><h2>Satzbau<span class="tr"> · собери предложение</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Bauen Sie den Satz mit weil. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
-      <p class="tr" style="margin-top:0">Соберите предложение с weil: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз, и оно вернётся.</p>
+      <p class="fb">Bauen Sie den Satz mit weil. Tippen Sie die Wörter in der richtigen Reihenfolge an. Falsch? Tippen Sie das Wort noch einmal an.</p>
+      <p class="tr">Соберите предложение с weil: нажимайте слова по порядку. Ошиблись — нажмите на слово ещё раз, и оно вернётся.</p>
       <div id="build-weil"></div>
       <p class="score" id="score-build-weil"></p>
     </details>
@@ -1730,7 +1765,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
   <main class="lesson" data-lesson="akkusativ">
     <div>
       <a class="back" href="#home">← Alle Lektionen</a>
-      <div class="meta" style="margin-top:14px"><span class="lv">A1</span>Grammatik</div>
+      <div class="meta"><span class="lv">A1</span>Grammatik</div>
       <h1>Akkusativ: wen? was?</h1>
     </div>
 
@@ -1785,7 +1820,7 @@ main[data-show="alltag"] [data-v="it"], main[data-show="it"] [data-v="alltag"] {
 
     <details class="sec">
       <summary><h2>Übung<span class="tr"> · упражнения</span></h2><span class="cnt"></span></summary>
-      <p class="fb" style="margin-bottom:4px">Wählen Sie das richtige Wort.</p>
+      <p class="fb">Wählen Sie das richtige Wort.</p>
       <div id="tasks"></div>
     </details>
 
@@ -1857,10 +1892,23 @@ document.getElementById('q2').addEventListener('keydown', e => {
   if (e.key === 'Enter') { document.getElementById('q').value = e.target.value; location.hash = 'home'; show(); renderList(); }
 });
 
+// кнопки «!» и 🔊 в конце фразы — в общей неразрывной группе .acts
+// вместе с последним словом фразы (.nobr), чтобы кнопки не уезжали на новую строку одни
+function acts(el) {
+  let a = el.querySelector(':scope > .nobr > .acts');
+  if (a) return a;
+  const g = document.createElement('span'); g.className = 'nobr';
+  const t = el.lastChild, m = t?.nodeType === 3 && t.data.match(/\S+\s*$/);
+  if (m) { t.data = t.data.slice(0, m.index); g.append(m[0].trimEnd()); }
+  else if (t?.nodeType === 1) g.append(t);
+  a = document.createElement('span'); a.className = 'acts';
+  g.append(a); el.append(g);
+  return a;
+}
 // Erklärung zu jedem Satz: кнопка «!» в конце немецкой фразы раскрывает .note
 document.querySelectorAll('.ex .note').forEach((note, i) => {
   note.hidden = true; note.id = 'note' + i;
-  note.parentElement.firstElementChild.insertAdjacentHTML('beforeend',
+  acts(note.parentElement.firstElementChild).insertAdjacentHTML('beforeend',
     `<button type="button" class="why" aria-expanded="false" aria-controls="note${i}" aria-label="Erklärung">!</button>`);
 });
 document.addEventListener('click', e => {
@@ -2564,7 +2612,7 @@ document.querySelectorAll('[data-words]').forEach(box => {
 const slug = t => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 document.querySelectorAll('.ex[data-say]').forEach(ex => {
-  (ex.querySelector('.de') || ex.firstElementChild).insertAdjacentHTML('beforeend',
+  acts(ex.querySelector('.de') || ex.firstElementChild).insertAdjacentHTML('beforeend',
     `<button class="say say-in" type="button" data-say="${ex.dataset.say}" aria-label="Anhören">${speaker}</button>`);
 });
 let playing = null;
